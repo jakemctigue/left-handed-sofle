@@ -72,7 +72,7 @@ cp -r firmware/maltronb_vial <qmk>/keyboards/sofle_choc/keymaps/
 qmk compile -kb sofle_choc -km maltronb_vial -e CONVERT_TO=promicro_rp2040
 ```
 
-This produces `sofle_choc_maltronb_vial_promicro_rp2040.uf2`.
+This produces `sofle_choc_maltronb_vial_promicro_rp2040.uf2`. A prebuilt copy of the current firmware is in [`firmware/build/`](firmware/build/).
 
 ## Flash
 
