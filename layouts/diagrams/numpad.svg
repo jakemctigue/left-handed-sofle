@@ -1,0 +1,276 @@
+<svg width="1280" height="880" viewBox="0 0 1280 880" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+  <linearGradient id="kg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#2c3258"/>
+    <stop offset="100%" stop-color="#171c36"/>
+  </linearGradient>
+  <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#3a6bb8"/>
+    <stop offset="100%" stop-color="#1a3358"/>
+  </linearGradient>
+  <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#3a2870"/>
+    <stop offset="100%" stop-color="#1c1238"/>
+  </linearGradient>
+</defs>
+<rect width="1280" height="880" fill="#0a0d18"/>
+<text x="40" y="48" font-size="24" font-weight="700" fill="#cfd6ee" letter-spacing="5">NUMPAD LAYER REFERENCE</text>
+<text x="40" y="70" font-size="13" fill="#9aa5c8" letter-spacing="2">CALCULATOR-STYLE DATA ENTRY · ALL DIGITS USE NUMPAD KEYCODES (KC_P0–P9)</text>
+<rect x="40" y="640" width="500" height="80" rx="8" fill="#101428" stroke="#ff7d80" stroke-width="1.5"/>
+<text x="56" y="664" font-size="12" font-weight="700" fill="#ff7d80" letter-spacing="2">ENTER / EXIT</text>
+<text x="56" y="684" font-size="12" fill="#e8ebf5">ENTER: Triple-tap LSFT (T3) within 500ms · toggles layer on/off</text>
+<text x="56" y="704" font-size="12" fill="#e8ebf5">EXIT: Triple-tap LSFT again, or T4/T5 (EXIT keys), or encoder long-press</text>
+<rect x="40" y="285" width="474" height="72" rx="14" fill="#5fa9f0" opacity="0.07"/>
+<text x="32" y="326" text-anchor="end" font-size="11" font-weight="700" fill="#5fa9f0" letter-spacing="2">HOME</text>
+<rect x="50" y="133" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="52" y="135" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="82" y="167" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">NumLk</text>
+<rect x="128" y="123" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="130" y="125" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="160" y="157" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">/</text>
+<rect x="206" y="102" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="208" y="104" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="238" y="136" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">*</text>
+<rect x="284" y="90" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="286" y="92" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="316" y="124" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">-</text>
+<rect x="362" y="102" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="364" y="104" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="394" y="136" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">PrtSc</text>
+<rect x="440" y="112" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="442" y="114" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="472" y="146" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">Pause</text>
+<rect x="50" y="211" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="52" y="213" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="82" y="245" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">7</text>
+<rect x="128" y="201" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="130" y="203" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="160" y="235" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">8</text>
+<rect x="206" y="180" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="208" y="182" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="238" y="214" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">9</text>
+<rect x="284" y="168" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="286" y="170" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="316" y="202" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">+</text>
+<rect x="362" y="180" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="364" y="182" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="394" y="214" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">PgUp</text>
+<rect x="440" y="190" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="442" y="192" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="472" y="224" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">PgDn</text>
+<rect x="50" y="289" width="64" height="64" rx="11" fill="url(#hg)" stroke="#5fa9f0" stroke-width="2.5"/>
+<rect x="52" y="291" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="82" y="323" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">4</text>
+<rect x="128" y="279" width="64" height="64" rx="11" fill="url(#hg)" stroke="#5fa9f0" stroke-width="2.5"/>
+<rect x="130" y="281" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="160" y="313" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">5</text>
+<rect x="206" y="258" width="64" height="64" rx="11" fill="url(#hg)" stroke="#5fa9f0" stroke-width="2.5"/>
+<rect x="208" y="260" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="238" y="292" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">6</text>
+<rect x="284" y="246" width="64" height="64" rx="11" fill="url(#hg)" stroke="#5fa9f0" stroke-width="2.5"/>
+<rect x="286" y="248" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="316" y="280" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">Ent</text>
+<rect x="362" y="258" width="64" height="64" rx="11" fill="url(#hg)" stroke="#5fa9f0" stroke-width="2.5"/>
+<rect x="364" y="260" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="394" y="292" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">Home</text>
+<rect x="440" y="268" width="64" height="64" rx="11" fill="url(#hg)" stroke="#5fa9f0" stroke-width="2.5"/>
+<rect x="442" y="270" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="472" y="302" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">End</text>
+<rect x="50" y="367" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="52" y="369" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="82" y="401" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">1</text>
+<rect x="128" y="357" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="130" y="359" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="160" y="391" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">2</text>
+<rect x="206" y="336" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="208" y="338" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="238" y="370" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">3</text>
+<rect x="284" y="324" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="286" y="326" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="316" y="358" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">.</text>
+<rect x="362" y="336" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="364" y="338" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="394" y="370" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">Del</text>
+<rect x="440" y="346" width="64" height="64" rx="11" fill="url(#kg)" stroke="#3b4172" stroke-width="1.4"/>
+<rect x="442" y="348" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="472" y="380" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">Ins</text>
+<rect x="518" y="304" width="64" height="64" rx="11" fill="#0f2117" stroke="#1f6f48" stroke-width="1.4"/>
+<rect x="520" y="306" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="550" y="338" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">◉</text>
+<rect x="167" y="429" width="64" height="64" rx="11" fill="url(#tg)" stroke="#5be080" stroke-width="1.4"/>
+<rect x="169" y="431" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="199" y="463" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">0</text>
+<rect x="245" y="411" width="64" height="64" rx="11" fill="url(#tg)" stroke="#7b54c2" stroke-width="1.4"/>
+<rect x="247" y="413" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="277" y="445" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">SFT</text>
+<rect x="323" y="414" width="64" height="64" rx="11" fill="url(#tg)" stroke="#7b54c2" stroke-width="1.4"/>
+<rect x="325" y="416" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="355" y="448" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">CTL</text>
+<rect x="401" y="422" width="64" height="64" rx="11" fill="url(#tg)" stroke="#cc4470" stroke-width="1.4"/>
+<rect x="403" y="424" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="433" y="456" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">EXIT</text>
+<rect x="518" y="422" width="64" height="64" rx="11" fill="url(#tg)" stroke="#cc4470" stroke-width="1.4"/>
+<rect x="520" y="424" width="60" height="60" rx="9" fill="none" stroke="#0a0b15" stroke-width="0.5" opacity="0.7"/>
+<text x="550" y="456" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">EXIT</text>
+<rect x="590" y="85" width="660" height="765" rx="12" fill="#101428" stroke="#1f2440" stroke-width="1.5"/>
+<text x="610" y="115" font-size="14" font-weight="700" fill="#aab4d8" letter-spacing="4">KEY REFERENCE</text>
+<rect x="606" y="135" width="5" height="22" rx="2" fill="#7be681"/>
+<text x="620" y="151" font-size="13" font-weight="700" fill="#7be681" letter-spacing="2">DIGITS (calculator-style grid)</text>
+<rect x="614" y="156" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#7be681" stroke-width="1"/>
+<text x="635" y="167" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#7be681" font-family="ui-monospace, monospace">R2C1</text>
+<text x="664" y="167" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="167" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">7</text>
+<text x="724" y="167" dominant-baseline="middle" font-size="12" fill="#9aa5c8">numpad 7 (top-left)</text>
+<rect x="614" y="177" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#7be681" stroke-width="1"/>
+<text x="635" y="188" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#7be681" font-family="ui-monospace, monospace">R2C2</text>
+<text x="664" y="188" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="188" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">8</text>
+<text x="724" y="188" dominant-baseline="middle" font-size="12" fill="#9aa5c8">numpad 8</text>
+<rect x="614" y="198" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#7be681" stroke-width="1"/>
+<text x="635" y="209" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#7be681" font-family="ui-monospace, monospace">R2C3</text>
+<text x="664" y="209" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="209" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">9</text>
+<text x="724" y="209" dominant-baseline="middle" font-size="12" fill="#9aa5c8">numpad 9</text>
+<rect x="614" y="219" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#7be681" stroke-width="1"/>
+<text x="635" y="230" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#7be681" font-family="ui-monospace, monospace">R3C1</text>
+<text x="664" y="230" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="230" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">4</text>
+<text x="724" y="230" dominant-baseline="middle" font-size="12" fill="#9aa5c8">numpad 4</text>
+<rect x="614" y="240" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#7be681" stroke-width="1"/>
+<text x="635" y="251" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#7be681" font-family="ui-monospace, monospace">R3C2</text>
+<text x="664" y="251" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="251" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">5</text>
+<text x="724" y="251" dominant-baseline="middle" font-size="12" fill="#9aa5c8">numpad 5 (center)</text>
+<rect x="614" y="261" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#7be681" stroke-width="1"/>
+<text x="635" y="272" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#7be681" font-family="ui-monospace, monospace">R3C3</text>
+<text x="664" y="272" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="272" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">6</text>
+<text x="724" y="272" dominant-baseline="middle" font-size="12" fill="#9aa5c8">numpad 6</text>
+<rect x="614" y="282" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#7be681" stroke-width="1"/>
+<text x="635" y="293" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#7be681" font-family="ui-monospace, monospace">R4C1</text>
+<text x="664" y="293" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="293" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">1</text>
+<text x="724" y="293" dominant-baseline="middle" font-size="12" fill="#9aa5c8">numpad 1</text>
+<rect x="614" y="303" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#7be681" stroke-width="1"/>
+<text x="635" y="314" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#7be681" font-family="ui-monospace, monospace">R4C2</text>
+<text x="664" y="314" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="314" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">2</text>
+<text x="724" y="314" dominant-baseline="middle" font-size="12" fill="#9aa5c8">numpad 2</text>
+<rect x="614" y="324" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#7be681" stroke-width="1"/>
+<text x="635" y="335" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#7be681" font-family="ui-monospace, monospace">R4C3</text>
+<text x="664" y="335" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="335" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">3</text>
+<text x="724" y="335" dominant-baseline="middle" font-size="12" fill="#9aa5c8">numpad 3 (bottom-right of digit grid)</text>
+<rect x="614" y="345" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#7be681" stroke-width="1"/>
+<text x="635" y="356" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#7be681" font-family="ui-monospace, monospace">T1</text>
+<text x="664" y="356" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="356" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">0</text>
+<text x="724" y="356" dominant-baseline="middle" font-size="12" fill="#9aa5c8">numpad 0 (thumb)</text>
+<rect x="606" y="387" width="5" height="22" rx="2" fill="#ffd84a"/>
+<text x="620" y="403" font-size="13" font-weight="700" fill="#ffd84a" letter-spacing="2">OPERATORS (math)</text>
+<rect x="614" y="408" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#ffd84a" stroke-width="1"/>
+<text x="635" y="419" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#ffd84a" font-family="ui-monospace, monospace">R1C2</text>
+<text x="664" y="419" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="419" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">/</text>
+<text x="724" y="419" dominant-baseline="middle" font-size="12" fill="#9aa5c8">numpad divide</text>
+<rect x="614" y="429" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#ffd84a" stroke-width="1"/>
+<text x="635" y="440" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#ffd84a" font-family="ui-monospace, monospace">R1C3</text>
+<text x="664" y="440" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="440" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">*</text>
+<text x="724" y="440" dominant-baseline="middle" font-size="12" fill="#9aa5c8">numpad multiply</text>
+<rect x="614" y="450" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#ffd84a" stroke-width="1"/>
+<text x="635" y="461" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#ffd84a" font-family="ui-monospace, monospace">R1C4</text>
+<text x="664" y="461" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="461" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">-</text>
+<text x="724" y="461" dominant-baseline="middle" font-size="12" fill="#9aa5c8">numpad minus</text>
+<rect x="614" y="471" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#ffd84a" stroke-width="1"/>
+<text x="635" y="482" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#ffd84a" font-family="ui-monospace, monospace">R2C4</text>
+<text x="664" y="482" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="482" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">+</text>
+<text x="724" y="482" dominant-baseline="middle" font-size="12" fill="#9aa5c8">numpad plus</text>
+<rect x="614" y="492" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#ffd84a" stroke-width="1"/>
+<text x="635" y="503" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#ffd84a" font-family="ui-monospace, monospace">R3C4</text>
+<text x="664" y="503" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="503" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">Ent</text>
+<text x="724" y="503" dominant-baseline="middle" font-size="12" fill="#9aa5c8">numpad enter</text>
+<rect x="614" y="513" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#ffd84a" stroke-width="1"/>
+<text x="635" y="524" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#ffd84a" font-family="ui-monospace, monospace">R4C4</text>
+<text x="664" y="524" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="524" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">.</text>
+<text x="724" y="524" dominant-baseline="middle" font-size="12" fill="#9aa5c8">numpad decimal point</text>
+<rect x="606" y="555" width="5" height="22" rx="2" fill="#5ec8f0"/>
+<text x="620" y="571" font-size="13" font-weight="700" fill="#5ec8f0" letter-spacing="2">NAVIGATION (column 5)</text>
+<rect x="614" y="576" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#5ec8f0" stroke-width="1"/>
+<text x="635" y="587" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#5ec8f0" font-family="ui-monospace, monospace">R2C5</text>
+<text x="664" y="587" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="587" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">PgUp</text>
+<text x="724" y="587" dominant-baseline="middle" font-size="12" fill="#9aa5c8">page up</text>
+<rect x="614" y="597" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#5ec8f0" stroke-width="1"/>
+<text x="635" y="608" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#5ec8f0" font-family="ui-monospace, monospace">R2C6</text>
+<text x="664" y="608" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="608" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">PgDn</text>
+<text x="724" y="608" dominant-baseline="middle" font-size="12" fill="#9aa5c8">page down</text>
+<rect x="614" y="618" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#5ec8f0" stroke-width="1"/>
+<text x="635" y="629" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#5ec8f0" font-family="ui-monospace, monospace">R3C5</text>
+<text x="664" y="629" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="629" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">Home</text>
+<text x="724" y="629" dominant-baseline="middle" font-size="12" fill="#9aa5c8">home</text>
+<rect x="614" y="639" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#5ec8f0" stroke-width="1"/>
+<text x="635" y="650" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#5ec8f0" font-family="ui-monospace, monospace">R3C6</text>
+<text x="664" y="650" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="650" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">End</text>
+<text x="724" y="650" dominant-baseline="middle" font-size="12" fill="#9aa5c8">end</text>
+<rect x="606" y="681" width="5" height="22" rx="2" fill="#ff9c5c"/>
+<text x="620" y="697" font-size="13" font-weight="700" fill="#ff9c5c" letter-spacing="2">EDITING (column 6 bottom)</text>
+<rect x="614" y="702" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#ff9c5c" stroke-width="1"/>
+<text x="635" y="713" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#ff9c5c" font-family="ui-monospace, monospace">R4C5</text>
+<text x="664" y="713" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="713" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">Del</text>
+<text x="724" y="713" dominant-baseline="middle" font-size="12" fill="#9aa5c8">forward delete</text>
+<rect x="614" y="723" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#ff9c5c" stroke-width="1"/>
+<text x="635" y="734" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#ff9c5c" font-family="ui-monospace, monospace">R4C6</text>
+<text x="664" y="734" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="734" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">Ins</text>
+<text x="724" y="734" dominant-baseline="middle" font-size="12" fill="#9aa5c8">insert</text>
+<rect x="606" y="765" width="5" height="22" rx="2" fill="#c699ff"/>
+<text x="620" y="781" font-size="13" font-weight="700" fill="#c699ff" letter-spacing="2">SYSTEM (row 1 + edges)</text>
+<rect x="614" y="786" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#c699ff" stroke-width="1"/>
+<text x="635" y="797" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#c699ff" font-family="ui-monospace, monospace">R1C1</text>
+<text x="664" y="797" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="797" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">NumLk</text>
+<text x="724" y="797" dominant-baseline="middle" font-size="12" fill="#9aa5c8">Num Lock toggle</text>
+<rect x="614" y="807" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#c699ff" stroke-width="1"/>
+<text x="635" y="818" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#c699ff" font-family="ui-monospace, monospace">R1C5</text>
+<text x="664" y="818" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="818" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">PrtSc</text>
+<text x="724" y="818" dominant-baseline="middle" font-size="12" fill="#9aa5c8">Print Screen</text>
+<rect x="614" y="828" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#c699ff" stroke-width="1"/>
+<text x="635" y="839" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#c699ff" font-family="ui-monospace, monospace">R1C6</text>
+<text x="664" y="839" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="839" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">Pause</text>
+<text x="724" y="839" dominant-baseline="middle" font-size="12" fill="#9aa5c8">Pause / Break</text>
+<rect x="606" y="870" width="5" height="22" rx="2" fill="#ff7ad0"/>
+<text x="620" y="886" font-size="13" font-weight="700" fill="#ff7ad0" letter-spacing="2">MODIFIERS (thumbs)</text>
+<rect x="614" y="891" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#ff7ad0" stroke-width="1"/>
+<text x="635" y="902" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#ff7ad0" font-family="ui-monospace, monospace">T2</text>
+<text x="664" y="902" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="902" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">SFT</text>
+<text x="724" y="902" dominant-baseline="middle" font-size="12" fill="#9aa5c8">Left Shift</text>
+<rect x="614" y="912" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#ff7ad0" stroke-width="1"/>
+<text x="635" y="923" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#ff7ad0" font-family="ui-monospace, monospace">T3</text>
+<text x="664" y="923" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="923" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">CTL</text>
+<text x="724" y="923" dominant-baseline="middle" font-size="12" fill="#9aa5c8">Left Ctrl</text>
+<rect x="606" y="954" width="5" height="22" rx="2" fill="#ff7d80"/>
+<text x="620" y="970" font-size="13" font-weight="700" fill="#ff7d80" letter-spacing="2">EXIT (thumbs T4/T5)</text>
+<rect x="614" y="975" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#ff7d80" stroke-width="1"/>
+<text x="635" y="986" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#ff7d80" font-family="ui-monospace, monospace">T4</text>
+<text x="664" y="986" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="986" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">EXIT</text>
+<text x="724" y="986" dominant-baseline="middle" font-size="12" fill="#9aa5c8">toggle NUMPAD off</text>
+<rect x="614" y="996" width="42" height="18" rx="4" fill="#2a2f4d" stroke="#ff7d80" stroke-width="1"/>
+<text x="635" y="1007" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#ff7d80" font-family="ui-monospace, monospace">T5</text>
+<text x="664" y="1007" dominant-baseline="middle" font-size="12" fill="#9aa5c8">→</text>
+<text x="684" y="1007" dominant-baseline="middle" font-size="15" font-weight="700" fill="#e8ebf5" font-family="ui-monospace, monospace">EXIT</text>
+<text x="724" y="1007" dominant-baseline="middle" font-size="12" fill="#9aa5c8">toggle NUMPAD off</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0NGY5ZDI1ZC1lYWMyLTQ3MTAtOTdlYy1kOGIzNDVkYmZhZmYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaP5tbg1TnR4clbXcY1ebJzUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowMGIxNWYwYi0zMmRjLTQwODYtYjdmZi03N2E5M2QzMzg1MDdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo4QKvKGy554+6Zv/hBARHBQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg22fv+hRiXerVfO3eQXWbpkk+lpFUQLnecW2xcUz5KKOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNY720QcQU4srlIpD5OZx5EAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPIlhs23r24LNK4W45alJ1kdSpkQSxKJVCZI0m1e6K/aZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GYHsZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQ0ZjlkMjVkLWVhYzItNDcxMC05N2VjLWQ4YjM0NWRiZmFmZi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjFhOTI5ZGI0LTk2NDItNGUwNS05YzkwLTQ4NmI2NTZlOWVjM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDbZ+/6FGJd6tV87d5BdZumST6WkVRAud5xbbFxTPkoo6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggSUO64vdJa19mCA/VtrgInYh7e/cEiq8uWsRe1iliDzaiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggypDUFsyvzu0VfKUePZ6DnygmFzW7CR4/sAUUSvlcEXN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEtSfjdHKJBaZHjcGB/G8gbbZIvjXwh51xJ56khmq3Oms8hQMcudh82amBxRDBPQ34TRc9uqD/AL9yEYWMud8NY=</c2pa:manifest></metadata></svg>
