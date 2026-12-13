@@ -1,6 +1,6 @@
 # Layer and combo reference
 
-Generated from `firmware/maltronb_vial/keymap.c`, which is the source of truth; the SVG diagrams are visual aids.
+Generated from `firmware/maltronb_vial/keymap.c`, which is the source of truth. Heatmaps of every layer are in [`heatmaps/`](heatmaps/).
 
 Rows R1–R4 (R3 is the home row), columns C1 (outer pinky) to C6 (inner index reach). Thumbs T1–T5 left to right. `·` = no key, `▽` = falls through to the layer below.
 
@@ -8,12 +8,12 @@ Rows R1–R4 (R3 is the home row), columns C1 (outer pinky) to C6 (inner index r
 
 | | C1 | C2 | C3 | C4 | C5 | C6 |
 |---|---|---|---|---|---|---|
-| R1 | ; | B | W | F | G | Y |
-| R2 | , | D | L | S | H | I |
-| R3 (home) | ' | A | E | T | N | O |
-| R4 | . | P | M | C | R | U |
+| R1 | V | M | . | Y | W | K |
+| R2 | L | S | O | I | D | G |
+| R3 (home) | R | N | A | E | T | B |
+| R4 | F | H | , | U | C | P |
 
-Thumbs: T1 Ctrl · T2 Alt · T3 Shift · T4 Space / hold NUM · T5 Bksp / hold SYM
+Thumbs: T1 Ctrl (hold) / Win one-shot (tap) · T2 Alt · T3 Shift · T4 Space / hold NUM · T5 Bksp / hold SYM
 
 ## NUM
 
@@ -30,10 +30,10 @@ Thumbs: T1 Ctrl · T2 Alt · T3 Shift · T4 hold NAV · T5 hold SYM
 
 | | C1 | C2 | C3 | C4 | C5 | C6 |
 |---|---|---|---|---|---|---|
-| R1 | ( | [ | { | < | > | ) |
-| R2 | " | ` | \\ | / | \| | ? |
-| R3 (home) | ! | @ | # | $ | % | ^ |
-| R4 | + | - | * | = | _ | ~ |
+| R1 | & | ! | + | { | } | $ |
+| R2 | * | - | : | [ | ] | @ |
+| R3 (home) | # | _ | ( | ) | = | % |
+| R4 | \| | < | > | / | \\ | ` |
 
 Thumbs: T1 Win · T2 Alt · T3 Ctrl · T4 hold NAV · T5 ▽
 
@@ -120,35 +120,22 @@ Press both keys within 35 ms.
 
 | Output | Keys |
 |---|---|
-| Tab | D + L |
-| Esc | ; + , |
-| Enter | E + T |
-| Delete | M + C |
-| Caps Lock | ' + A |
-| Bksp | L + S |
-| K | E + N |
-| J | H + I |
-| Q | ; + B |
-| X | S + H |
-| V | A + E |
-| Z | . + P |
-| Ctrl+Z | P + M |
-| Ctrl+C | C + R |
-| Ctrl+V | R + U |
-| Ctrl+X | M + R |
-| Ctrl+A | . + M |
-| `()` (cursor placed inside) | B + D |
-| `[]` (cursor placed inside) | W + L |
-| `{}` (cursor placed inside) | F + S |
-| `<>` (cursor placed inside) | G + H |
-| Home | B + L |
-| End | G + I |
-| Left | T + N |
-| Right | E + O |
-| Ctrl+Space | ' + O |
+| ; | W + K |
+| Z | V + M |
+| Q | C + P |
+| X | F + H |
+| J | T + B |
+| ' | , + U |
+| Enter | D + T |
+| ? | , + C |
+| " | Y + W |
+| `()` (cursor placed inside) | W + D |
+| Tab | G + B |
+| Esc | V + . |
+| / | Y + G |
+| `[]` (cursor placed inside) | B + P |
+| `{}` (cursor placed inside) | V + L |
+| Ctrl+Space | Y + K |
+| `<>` (cursor placed inside) | K + G |
 | Enter | Space / hold NUM + Bksp / hold SYM |
 | . | Shift + Space / hold NUM |
-| ? | W + F |
-| " | B + W |
-| : | F + G |
-| / | G + Y |

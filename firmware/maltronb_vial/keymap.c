@@ -64,11 +64,11 @@ enum custom_keycodes {
 // LAYOUT order: row0L row0R row1L row1R row2L row2R
 //               row3L k4F k9F row3R thumbL(5) thumbR(5)
 //
-// _BASE new layout:
-//   Row 0: ;  B  W  F  G  Y
-//   Row 1: ,  D  L  S  H  I
-//   Row 2: '  A  E  T  N  O   (HOME ROW)
-//   Row 3: .  P  M  C  R  U
+// _BASE — optimized for English, strong pinky/ring (see analysis/):
+//   Row 0: V  M  .  Y  W  K
+//   Row 1: L  S  O  I  D  G
+//   Row 2: R  N  A  E  T  B   (HOME ROW)
+//   Row 3: F  H  ,  U  C  P
 //
 // _GAME: tap dance removed — number row = plain digits,
 //        surround keys = plain letters.
@@ -77,16 +77,16 @@ enum custom_keycodes {
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [_BASE] = LAYOUT(
-    KC_SCLN,KC_B,   KC_W,   KC_F,   KC_G,   KC_Y,
+    KC_V,     KC_M,     KC_DOT,   KC_Y,     KC_W,     KC_K,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
-    KC_COMM,KC_D,   KC_L,   KC_S,   KC_H,   KC_I,
+    KC_L,     KC_S,     KC_O,     KC_I,     KC_D,     KC_G,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
-    KC_QUOT,KC_A,   KC_E,   KC_T,   KC_N,   KC_O,
+    KC_R,     KC_N,     KC_A,     KC_E,     KC_T,     KC_B,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
-    KC_DOT, KC_P,   KC_M,   KC_C,   KC_R,   KC_U,
+    KC_F,     KC_H,     KC_COMM,  KC_U,     KC_C,     KC_P,
     CK_ENC, KC_NO,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
-    KC_LCTL,KC_LALT,KC_LSFT,LT(_NUM,KC_SPC),LT(_SYM,KC_BSPC),
+    LCTL_T(KC_F23),KC_LALT,KC_LSFT,LT(_NUM,KC_SPC),LT(_SYM,KC_BSPC),
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO
 ),
 
@@ -105,13 +105,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 ),
 
 [_SYM] = LAYOUT(
-    KC_LPRN,KC_LBRC,KC_LCBR,KC_LT,  KC_GT,  KC_RPRN,
+    KC_AMPR,  KC_EXLM,  KC_PLUS,  KC_LCBR,  KC_RCBR,  KC_DLR,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
-    KC_DQUO,KC_GRV, KC_BSLS,KC_SLSH,KC_PIPE,KC_QUES,
+    KC_ASTR,  KC_MINS,  KC_COLN,  KC_LBRC,  KC_RBRC,  KC_AT,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
-    KC_EXLM,KC_AT,  KC_HASH,KC_DLR, KC_PERC,KC_CIRC,
+    KC_HASH,  KC_UNDS,  KC_LPRN,  KC_RPRN,  KC_EQL,   KC_PERC,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
-    KC_PLUS,KC_MINS,KC_ASTR,KC_EQL, KC_UNDS,KC_TILD,
+    KC_PIPE,  KC_LT,    KC_GT,    KC_SLSH,  KC_BSLS,  KC_GRV,
     KC_MUTE,KC_NO,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
     KC_LGUI,KC_LALT,KC_LCTL,MO(_NAV),KC_TRNS,
@@ -278,151 +278,83 @@ static void pulse2(uint8_t r1, uint8_t c1, uint8_t r2, uint8_t c2) {
 }
 
 // ─── Combos ───────────────────────────────────────────────────
+// Generated from analysis/final_layout.json. Every letter-key combo sits on a
+// key pair that English almost never types back to back (see analysis/), so
+// fast rolls do not misfire. Bksp, Del, Caps, Home/End/arrows, undo/copy/
+// paste/cut/select-all and ':' are reached through the thumb Bksp key, NAV,
+// Ctrl thumb + letter, and Shift + ';' instead.
 enum combo_events {
-    CB_TAB, CB_ESC, CB_ENT, CB_DEL, CB_CAPS, CB_BSPC,
-    CB_K,   CB_J,   CB_Q,   CB_X,   CB_V,    CB_Z,
-    CB_UNDO,CB_COPY,CB_PASTE,CB_CUT,CB_SALL,
-    CB_PAREN,CB_BRACK,CB_BRACE,CB_ANGLE,
-    CB_HOME,CB_END, CB_LEFT,CB_RIGHT,
-    CB_AUTOC,
-    // New combos
+    CB_L_SCLN, CB_L_Z, CB_L_Q, CB_L_X, CB_L_J, CB_L_QUOT, CB_ENT, CB_QUES, CB_DQUO, CB_PAREN, CB_TAB, CB_ESC, CB_SLSH, CB_BRACK, CB_BRACE, CB_AUTOC, CB_ANGLE,
     CB_T4T5_ENT,    // T4+T5 → Enter
     CB_T3T4_DOT,    // T3+T4 → .
-    CB_QUES,        // letter pair → ?
-    CB_DQUO,        // letter pair → "
-    CB_COLN,        // letter pair → :
-    CB_SLSH,        // letter pair → /
     COMBO_LENGTH
 };
 uint16_t COMBO_LEN = COMBO_LENGTH;
 
-// === Combo assignments — ranked by ergonomic accessibility ===
-// TIER 1: Letters (highest priority — home row & home-adjacent)
-//   V K on home row; X J Z Q on home-column verticals
-// TIER 2: Utility (TAB ESC ENT DEL CAPS BSPC) — strong-finger pairs
-// TIER 3: Navigation (HOME END LEFT RIGHT) — diagonals
-// TIER 4: Brackets — column-vertical pairs
-// TIER 5: Operators — remaining ergonomic pairs
-
-// TIER 1 — LETTERS (most accessible)
-static const uint16_t PROGMEM c_v[]    = {KC_A,    KC_E,    COMBO_END}; // home r2 c1+c2
-static const uint16_t PROGMEM c_k[]    = {KC_E,    KC_N,    COMBO_END}; // home row r3 c2+c4 — frequency-optimized
-static const uint16_t PROGMEM c_x[]    = {KC_S,    KC_H,    COMBO_END}; // row 2 c3+c4 adjacent
-static const uint16_t PROGMEM c_j[]    = {KC_H,    KC_I,    COMBO_END}; // row 2 c4+c5 adjacent
-static const uint16_t PROGMEM c_z[]    = {KC_DOT,  KC_P,    COMBO_END}; // row 4 c0+c1 adjacent
-static const uint16_t PROGMEM c_q[]    = {KC_SCLN, KC_B,    COMBO_END}; // row 1 c0+c1 adjacent
-
-// TIER 2 — UTILITY
-static const uint16_t PROGMEM c_caps[] = {KC_QUOT, KC_A,    COMBO_END}; // home pinky r2 c0+c1
-static const uint16_t PROGMEM c_ent[]  = {KC_E,    KC_T,    COMBO_END}; // home r2 c2+c3
-static const uint16_t PROGMEM c_tab[]  = {KC_D,    KC_L,    COMBO_END}; // row 1 c1+c2
-static const uint16_t PROGMEM c_bspc[] = {KC_L,    KC_S,    COMBO_END}; // row 1 c2+c3
-static const uint16_t PROGMEM c_del[]  = {KC_M,    KC_C,    COMBO_END}; // row 3 c2+c3
-static const uint16_t PROGMEM c_esc[]  = {KC_SCLN, KC_COMM, COMBO_END}; // col 0 r0+r1 pinky
-
-
-// TIER 3 — EDITING (row 3 cluster — easy non-word pairs)
-static const uint16_t PROGMEM c_undo[] = {KC_P,    KC_M,    COMBO_END}; // r3 c1+c2
-static const uint16_t PROGMEM c_copy[] = {KC_C,    KC_R,    COMBO_END}; // r3 c3+c4
-static const uint16_t PROGMEM c_paste[]= {KC_R,    KC_U,    COMBO_END}; // r3 c4+c5
-static const uint16_t PROGMEM c_cut[]  = {KC_M,    KC_R,    COMBO_END}; // r3 c2+c4
-static const uint16_t PROGMEM c_sall[] = {KC_DOT,  KC_M,    COMBO_END}; // r3 c0+c2
-// TIER 3 — NAVIGATION
-static const uint16_t PROGMEM c_home[] = {KC_B,    KC_L,    COMBO_END}; // r0c1+r1c2 diag
-static const uint16_t PROGMEM c_end[]  = {KC_G,    KC_I,    COMBO_END}; // r0c4+r1c5 diag
-static const uint16_t PROGMEM c_left[] = {KC_T,    KC_N,    COMBO_END}; // home r2 c3+c4
-static const uint16_t PROGMEM c_rght[] = {KC_E,    KC_O,    COMBO_END}; // home r2 c2+c5
-static const uint16_t PROGMEM c_autoc[]= {KC_QUOT, KC_O,    COMBO_END}; // home r2 c0+c5 — Ctrl+Space autocomplete
-
-// NEW thumb chords
+static const uint16_t PROGMEM c_l_scln[] = {KC_W, KC_K, COMBO_END}; // ; = W+K
+static const uint16_t PROGMEM c_l_z[] = {KC_V, KC_M, COMBO_END}; // z = V+M
+static const uint16_t PROGMEM c_l_q[] = {KC_C, KC_P, COMBO_END}; // q = C+P
+static const uint16_t PROGMEM c_l_x[] = {KC_F, KC_H, COMBO_END}; // x = F+H
+static const uint16_t PROGMEM c_l_j[] = {KC_T, KC_B, COMBO_END}; // j = T+B
+static const uint16_t PROGMEM c_l_quot[] = {KC_COMM, KC_U, COMBO_END}; // ' = ,+U
+static const uint16_t PROGMEM c_ent[] = {KC_D, KC_T, COMBO_END}; // Enter = D+T
+static const uint16_t PROGMEM c_ques[] = {KC_COMM, KC_C, COMBO_END}; // ? = ,+C
+static const uint16_t PROGMEM c_dquo[] = {KC_Y, KC_W, COMBO_END}; // " = Y+W
+static const uint16_t PROGMEM c_paren[] = {KC_W, KC_D, COMBO_END}; // () = W+D
+static const uint16_t PROGMEM c_tab[] = {KC_G, KC_B, COMBO_END}; // Tab = G+B
+static const uint16_t PROGMEM c_esc[] = {KC_V, KC_DOT, COMBO_END}; // Esc = V+.
+static const uint16_t PROGMEM c_slsh[] = {KC_Y, KC_G, COMBO_END}; // / = Y+G
+static const uint16_t PROGMEM c_brack[] = {KC_B, KC_P, COMBO_END}; // [] = B+P
+static const uint16_t PROGMEM c_brace[] = {KC_V, KC_L, COMBO_END}; // {} = V+L
+static const uint16_t PROGMEM c_autoc[] = {KC_Y, KC_K, COMBO_END}; // Ctrl+Space = Y+K
+static const uint16_t PROGMEM c_angle[] = {KC_K, KC_G, COMBO_END}; // <> = K+G
 static const uint16_t PROGMEM c_t4t5_ent[] = {LT(_NUM,KC_SPC), LT(_SYM,KC_BSPC), COMBO_END};
 static const uint16_t PROGMEM c_t3t4_dot[] = {KC_LSFT, LT(_NUM,KC_SPC), COMBO_END};
 
-// NEW letter pair combos (chars not on BASE)
-static const uint16_t PROGMEM c_ques[] = {KC_W, KC_F,    COMBO_END}; // r0 c2+c3 — ?
-static const uint16_t PROGMEM c_dquo[] = {KC_B, KC_W,    COMBO_END}; // r0 c1+c2 — "
-static const uint16_t PROGMEM c_coln[] = {KC_F, KC_G,    COMBO_END}; // r0 c3+c4 — :
-static const uint16_t PROGMEM c_slsh[] = {KC_G, KC_Y,    COMBO_END}; // r0 c4+c5 — /
-
-// TIER 4 — BRACKETS (column-vertical pairs)
-static const uint16_t PROGMEM c_paren[]= {KC_B,    KC_D,    COMBO_END}; // col 1 r0+r1
-static const uint16_t PROGMEM c_brack[]= {KC_W,    KC_L,    COMBO_END}; // col 2 r0+r1
-static const uint16_t PROGMEM c_brace[]= {KC_F,    KC_S,    COMBO_END}; // col 3 r0+r1
-static const uint16_t PROGMEM c_angle[]= {KC_G,    KC_H,    COMBO_END}; // col 4 r0+r1
-
 combo_t key_combos[] = {
-    [CB_TAB]  = COMBO(c_tab, KC_NO),
-    [CB_ESC]  = COMBO(c_esc, KC_NO),
-    [CB_ENT]  = COMBO(c_ent, KC_NO),
-    [CB_DEL]  = COMBO(c_del, KC_NO),
-    [CB_CAPS] = COMBO(c_caps, KC_NO),
-    [CB_BSPC] = COMBO(c_bspc, KC_NO),
-    [CB_K]    = COMBO(c_k, KC_NO),
-    [CB_J]    = COMBO(c_j, KC_NO),
-    [CB_Q]    = COMBO(c_q, KC_NO),
-    [CB_X]    = COMBO(c_x, KC_NO),
-    [CB_V]    = COMBO(c_v, KC_NO),
-    [CB_Z]    = COMBO(c_z, KC_NO),
-    [CB_UNDO] = COMBO(c_undo, KC_NO),
-    [CB_COPY] = COMBO(c_copy, KC_NO),
-    [CB_PASTE]= COMBO(c_paste, KC_NO),
-    [CB_CUT]  = COMBO(c_cut, KC_NO),
-    [CB_SALL] = COMBO(c_sall, KC_NO),
-    [CB_PAREN]= COMBO(c_paren, KC_NO),
-    [CB_BRACK]= COMBO(c_brack, KC_NO),
-    [CB_BRACE]= COMBO(c_brace, KC_NO),
-    [CB_ANGLE]= COMBO(c_angle, KC_NO),
-    [CB_HOME] = COMBO(c_home, KC_NO),
-    [CB_END]  = COMBO(c_end,  KC_NO),
-    [CB_LEFT] = COMBO(c_left, KC_NO),
-    [CB_RIGHT]= COMBO(c_rght, KC_NO),
-    [CB_AUTOC]= COMBO(c_autoc, KC_NO),
+    [CB_L_SCLN] = COMBO(c_l_scln, KC_NO),
+    [CB_L_Z] = COMBO(c_l_z, KC_NO),
+    [CB_L_Q] = COMBO(c_l_q, KC_NO),
+    [CB_L_X] = COMBO(c_l_x, KC_NO),
+    [CB_L_J] = COMBO(c_l_j, KC_NO),
+    [CB_L_QUOT] = COMBO(c_l_quot, KC_NO),
+    [CB_ENT] = COMBO(c_ent, KC_NO),
+    [CB_QUES] = COMBO(c_ques, KC_NO),
+    [CB_DQUO] = COMBO(c_dquo, KC_NO),
+    [CB_PAREN] = COMBO(c_paren, KC_NO),
+    [CB_TAB] = COMBO(c_tab, KC_NO),
+    [CB_ESC] = COMBO(c_esc, KC_NO),
+    [CB_SLSH] = COMBO(c_slsh, KC_NO),
+    [CB_BRACK] = COMBO(c_brack, KC_NO),
+    [CB_BRACE] = COMBO(c_brace, KC_NO),
+    [CB_AUTOC] = COMBO(c_autoc, KC_NO),
+    [CB_ANGLE] = COMBO(c_angle, KC_NO),
     [CB_T4T5_ENT] = COMBO(c_t4t5_ent, KC_NO),
     [CB_T3T4_DOT] = COMBO(c_t3t4_dot, KC_NO),
-    [CB_QUES]     = COMBO(c_ques, KC_NO),
-    [CB_DQUO]     = COMBO(c_dquo, KC_NO),
-    [CB_COLN]     = COMBO(c_coln, KC_NO),
-    [CB_SLSH]     = COMBO(c_slsh, KC_NO),
 };
 
 void process_combo_event(uint16_t combo_index, bool pressed) {
     if (!pressed) return;
     switch (combo_index) {
-        case CB_TAB:   tap_code(KC_TAB);               pulse2(1,1,1,2); break;
-        case CB_ESC:   tap_code(KC_ESC);               pulse2(0,0,1,0); break;
-        case CB_ENT:   tap_code(KC_ENT);               pulse2(2,2,2,3); break;
-        case CB_DEL:   tap_code(KC_DEL);               pulse2(3,2,3,3); break;
-        case CB_CAPS:  tap_code(KC_CAPS);              pulse2(2,0,2,1); break;
-        case CB_BSPC:  tap_code(KC_BSPC);              pulse2(1,2,1,3); break;
-        case CB_K:     tap_code(KC_K);                 pulse2(2,2,2,4); break;
-        case CB_J:     tap_code(KC_J);                 pulse2(1,4,1,5); break;
-        case CB_Q:     tap_code(KC_Q);                 pulse2(0,0,0,1); break;
-        case CB_X:     tap_code(KC_X);                 pulse2(1,3,1,4); break;
-        case CB_V:     tap_code(KC_V);                 pulse2(2,1,2,2); break;
-        case CB_Z:     tap_code(KC_Z);                 pulse2(3,0,3,1); break;
-        case CB_UNDO:  tap_code16(LCTL(KC_Z));         pulse2(3,1,3,2); break;
-        case CB_COPY:  tap_code16(LCTL(KC_C));         pulse2(3,3,3,4); break;
-        case CB_PASTE: tap_code16(LCTL(KC_V));         pulse2(3,4,3,5); break;
-        case CB_CUT:   tap_code16(LCTL(KC_X));         pulse2(3,2,3,4); break;
-        case CB_SALL:  tap_code16(LCTL(KC_A));         pulse2(3,0,3,2); break;
-        case CB_PAREN: SEND_STRING("()"SS_TAP(X_LEFT));pulse2(0,1,1,1); break;
-        case CB_BRACK: SEND_STRING("[]"SS_TAP(X_LEFT));pulse2(0,2,1,2); break;
-        case CB_BRACE: SEND_STRING("{}"SS_TAP(X_LEFT));pulse2(0,3,1,3); break;
-        case CB_ANGLE: SEND_STRING("<>"SS_TAP(X_LEFT));pulse2(0,4,1,4); break;
-        case CB_HOME:  tap_code(KC_HOME);              pulse2(0,1,1,2); break;
-        case CB_END:   tap_code(KC_END);               pulse2(0,4,1,5); break;
-        case CB_LEFT:  tap_code(KC_LEFT);              pulse2(2,3,2,4); break;
-        case CB_RIGHT: tap_code(KC_RGHT);              pulse2(2,2,2,5); break;
-        case CB_AUTOC: tap_code16(LCTL(KC_SPC));         pulse2(2,0,2,5); break;
-        // New thumb chords — pulse2 takes (row,col) — thumbs are virtual,
-        // use thumb LED positions: T3=lut(4,2), T4=lut(4,3), T5=lut(4,4)
+        case CB_L_SCLN: tap_code(KC_SCLN); pulse2(0,4,0,5); break;
+        case CB_L_Z: tap_code(KC_Z); pulse2(0,0,0,1); break;
+        case CB_L_Q: tap_code(KC_Q); pulse2(3,4,3,5); break;
+        case CB_L_X: tap_code(KC_X); pulse2(3,0,3,1); break;
+        case CB_L_J: tap_code(KC_J); pulse2(2,4,2,5); break;
+        case CB_L_QUOT: tap_code(KC_QUOT); pulse2(3,2,3,3); break;
+        case CB_ENT: tap_code(KC_ENT); pulse2(1,4,2,4); break;
+        case CB_QUES: tap_code16(KC_QUES); pulse2(3,2,3,4); break;
+        case CB_DQUO: tap_code16(KC_DQUO); pulse2(0,3,0,4); break;
+        case CB_PAREN: SEND_STRING("()"SS_TAP(X_LEFT)); pulse2(0,4,1,4); break;
+        case CB_TAB: tap_code(KC_TAB); pulse2(1,5,2,5); break;
+        case CB_ESC: tap_code(KC_ESC); pulse2(0,0,0,2); break;
+        case CB_SLSH: tap_code(KC_SLSH); pulse2(0,3,1,5); break;
+        case CB_BRACK: SEND_STRING("[]"SS_TAP(X_LEFT)); pulse2(2,5,3,5); break;
+        case CB_BRACE: SEND_STRING("{}"SS_TAP(X_LEFT)); pulse2(0,0,1,0); break;
+        case CB_AUTOC: tap_code16(LCTL(KC_SPC)); pulse2(0,3,0,5); break;
+        case CB_ANGLE: SEND_STRING("<>"SS_TAP(X_LEFT)); pulse2(0,5,1,5); break;
         case CB_T4T5_ENT: tap_code(KC_ENT);  pulse2(4,3,4,4); break;
         case CB_T3T4_DOT: tap_code(KC_DOT);  pulse2(4,2,4,3); break;
-        // New letter-pair combos for missing punctuation
-        case CB_QUES:  tap_code16(KC_QUES);  pulse2(0,2,0,3); break;
-        case CB_DQUO:  tap_code16(KC_DQUO);  pulse2(0,1,0,2); break;
-        case CB_COLN:  tap_code16(KC_COLN);  pulse2(0,3,0,4); break;
-        case CB_SLSH:  tap_code(KC_SLSH);    pulse2(0,4,0,5); break;
     }
 }
 
@@ -462,6 +394,7 @@ static uint32_t numpad_t=0;
 static void thumb_track(uint16_t kc, bool pr) {
     // Track thumb keys for cat chord
     switch(kc) {
+        case LCTL_T(KC_F23):
         case KC_LCTL:           t0=pr; break;
         case KC_LALT:           t1=pr; break;
         case KC_LSFT:           t2=pr; break;
@@ -528,29 +461,6 @@ static void alt_quad_track(bool pressed) {
             unregister_mods(MOD_MASK_CSAG);
             wait_ms(20);
             layer_invert(_WIN);
-        }
-    }
-}
-
-// Quad-tap LCTL (T1) → toggle _GAME — 900ms window
-static uint8_t  ctl_taps   = 0;
-static uint32_t ctl_window = 0;
-#define CTL_QUAD_WINDOW 900
-
-static void ctl_quad_track(bool pressed) {
-    if (!pressed) return;
-    uint32_t now = timer_read32();
-    if (ctl_taps == 0 || (now - ctl_window) > CTL_QUAD_WINDOW) {
-        ctl_taps = 1;
-        ctl_window = now;
-    } else {
-        ctl_taps++;
-        if (ctl_taps >= 4) {
-            ctl_taps = 0;
-            clear_keyboard();
-            unregister_mods(MOD_MASK_CSAG);
-            wait_ms(20);
-            layer_invert(_GAME);
         }
     }
 }
@@ -637,19 +547,28 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     thumb_track(keycode, record->event.pressed);
     // Quad-tap detectors for special-layer toggles (900ms windows):
     //   LALT → _WIN    (T2)
-    //   LCTL → _GAME   (T1)
     //   T5   → _NUMPAD (LT(_SYM, KC_BSPC) — counted only on press events)
     if (keycode == KC_LALT) {
         alt_quad_track(record->event.pressed);
-    }
-    if (keycode == KC_LCTL) {
-        ctl_quad_track(record->event.pressed);
     }
     if (keycode == LT(_SYM, KC_BSPC)) {
         t5_quad_track(record->event.pressed);
     }
     if (keycode == LT(_NUM, KC_SPC)) {
         t4_quad_track(record->event.pressed);
+    }
+    // T1: hold = Ctrl; tap = one-shot Win (applies to the next key);
+    // tap twice = Win alone (Start menu).
+    if (keycode == LCTL_T(KC_F23) && record->tap.count) {
+        if (record->event.pressed) {
+            if (get_oneshot_mods() & MOD_BIT(KC_LGUI)) {
+                clear_oneshot_mods();
+                tap_code(KC_LGUI);
+            } else {
+                set_oneshot_mods(MOD_BIT(KC_LGUI));
+            }
+        }
+        return false;
     }
     switch (keycode) {
         case CK_ENC:

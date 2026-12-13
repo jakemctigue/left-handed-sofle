@@ -1,70 +1,45 @@
 # Layout analysis
 
-`layout_analyzer.py` scores a one-handed 4×6 layout and searches for better ones. `layout_analysis.json` holds the full results of the run summarized below.
+`layout_analyzer.py` scores one-handed 4×6 layouts and searches for better ones. The current firmware layout and its numbers are in `final_layout.json`. `layout_analysis.json` holds the first round, scored with the default effort grid on a 75% prose / 25% code mix.
 
 ## Model
 
 - **Fingers:** C1 and C2 pinky, C3 ring, C4 middle, C5 and C6 index; space on the thumb.
-- **Prose corpus:** 400,000 words sampled by frequency from the `wordfreq` English list (top 40,000), with a period about every 14 words and a comma about every 17.
-- **Code corpus:** about 3 MB of the Python standard library, lowercased. Characters that are not on BASE break the bigram chain.
-- **Scoring mix:** "mix" weights prose 75% and code 25%.
-- **Effort grid:** per-key effort values are a judgement call (home row cheapest, outer columns and top row dearest), not measurements of anyone's hand.
-
-All of these are adjustable at the top of the script.
+- **Corpus:** 400,000 English words sampled by frequency from the `wordfreq` list (top 40,000), with a period about every 14 words and a comma about every 17. The symbol layer uses about 3 MB of the Python standard library, since English prose has too few symbols to count.
+- **Effort grid (`EFFORT_GUITARIST`):** pinky and ring keys cost about the same as middle and index keys, reflecting strong, trained pinky and ring fingers. The outer pinky column is a cheap reach. The index finger's inner stretch column and the top row stay costly. These values are a judgement call, not measurements.
+- **Cost:** average effort per character, plus 0.06 per percent of same-finger pairs, plus 0.10 per percent of combo-colliding pairs.
+- **Search:** simulated annealing from 26 random starts (60,000–100,000 steps each), then four low-temperature refinement passes. All refinement passes converged on the same layout.
 
 ## Metrics
 
-- **SFB:** same-finger bigram. Two consecutive characters typed by the same finger on different keys, as a percentage of all bigrams. This is the main speed limit for any layout.
-- **Combo collision:** how often two consecutive characters, typed as normal single keys, are the two keys of a combo. A fast roll of such a pair can fire the combo by mistake.
-- **Effort:** average key cost per character, using the grid above.
+- **Same-finger pairs:** two consecutive characters typed by one finger on two different keys, as a percentage of all character pairs. This is the main speed limit for any layout.
+- **Combo collisions:** how often two consecutive characters, typed as normal single keys, are the two keys of a combo. A fast roll of such a pair can fire the combo by mistake.
+- **Effort:** average key cost per character.
 
-## Results (mix corpus)
+## Results (English prose)
 
-| Layout | SFB | Combo collisions | Effort | Index-finger load |
+| Layout | Same-finger pairs | Combo collisions | Effort | Home row |
 |---|---|---|---|---|
-| Current firmware | 15.0% | 5.7% all 30 letter-key combos (2.3% for the 6 letter combos) | 1.21 | 30% |
-| Light touch (3 changes) | 8.5% | 0.7% (letter combos) | 1.20 | 25% |
-| Fully re-optimized | 4.0% | 0.07% (letter combos) | 1.23 | 21% |
+| Original firmware | 15.4% | 5.8% (all combos) | 1.03 | 36% |
+| First-round candidate (mix corpus, default grid) | 3.9% | 0.06% (letter combos) | 1.02 | 30% |
+| **Current firmware** | **3.3%** | **0.09% (all combos)** | **0.97** | **35%** |
 
-The current combos that most often collide with ordinary typing are:
+The six rarest symbols in English (`; z q x j '`) are combos; every other letter has its own key.
 
-- E+N (K): 1.2% of bigrams
-- E+T (Enter): 1.1%
-- T+N (Left): 0.5%
-- A+E (V): 0.45%
-- R+U (Paste): 0.43%
-- H+I (J): 0.42%
+## Combo placement
 
-### Light-touch candidate
+Letter combos come from the optimizer. Utility combos were then placed only on key pairs that English types back to back less than once in 5,000 pairs. Only 11 such pairs remain, so 13 of the original 24 utility combos were replaced by keys that already exist elsewhere:
 
-Three changes, chosen greedily by the optimizer:
+- **Backspace:** the T5 thumb tap.
+- **Home, End, arrows, Delete, Caps Lock:** the NAV layer.
+- **Undo, copy, paste, cut, select-all:** Ctrl plus a letter.
+- **Colon:** Shift plus `;`.
 
-1. Swap O and M.
-2. Swap L and I.
-3. Move K to N+M.
+## Symbol layer
 
-```
- ;  B  W  F  G  Y
- ,  D  I  S  H  L
- '  A  E  T  N  M   <- home
- .  P  O  C  R  U
-combos: J=H+L  K=N+M  Q=;+B  V=A+E  X=S+H  Z=.+P
-```
-
-### Fully re-optimized candidate
-
-The six rarest symbols in the mix (`; q z j x '`) become combos; V and K become single keys.
-
-```
- K  Y  L  A  G  W
- .  ,  S  O  F  C
- M  H  N  E  T  P   <- home
- V  U  R  I  D  B
-combos: '=F+C  ;=D+B  J=H+N  Q=S+F  X=M+N  Z=M+H
-```
+Symbols are placed by frequency in Python code. Each bracket pair, and `/` with `\`, sits side by side on two different fingers. A second optimization pass added same-finger repeats to the cost. That cut same-finger symbol pairs from 17.6% to 1.4% at the same effort; the biggest win was separating `)` from `:` and `_` from `=`.
 
 ## Caveats
 
-- The optimizer's layout reflects the effort grid; for example, it places A on the top row. Treat it as a starting point, not a finished design.
-- Neither candidate has been typed by a person.
-- The candidates only re-place letters and letter combos. The utility, editing, bracket and navigation combos would also need moving to low-collision pairs.
+- The effort grid is an estimate of one person's hand. Adjust `EFFORT_GUITARIST` if some keys feel harder than the model assumes.
+- The number layer keeps conventional digit order (1–5 home row, 6–0 bottom row). Its same-finger repeat rate in code is about 15%; reordering it is possible, but it would trade away familiarity.

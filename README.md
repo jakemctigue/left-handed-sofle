@@ -1,8 +1,8 @@
 # left-handed-sofle
 
-A one-handed typing setup on the left half of a Sofle Choc: QMK firmware, a browser-based combo trainer, and full layer specs.
+A one-handed typing setup on the left half of a Sofle Choc: QMK firmware, a browser-based trainer, layer specs, and the analysis behind the layout.
 
-All 26 letters, punctuation, numbers, symbols, navigation and editing are reachable from one hand. Letters not on the base layer come from two-key combos.
+The base layer is optimized for English, for a hand with strong, trained pinky and ring fingers. Every letter, punctuation mark, number, symbol and navigation key is reachable with one hand.
 
 ## Hardware
 
@@ -17,35 +17,80 @@ All 26 letters, punctuation, numbers, symbols, navigation and editing are reacha
 | Path | Contents |
 |---|---|
 | `firmware/maltronb_vial/` | `keymap.c`, `config.h`, `rules.mk`: the QMK keymap folder |
-| `firmware/keyboard.json.reference` | The `sofle_choc` keyboard definition the firmware was built against |
-| `trainer/index.html` | Adaptive combo and layout trainer. Open it in any browser; progress saves in that browser. |
-| `layouts/LAYERS.md` | Every layer and all 32 combos, generated from `keymap.c` (the source of truth) |
-| `layouts/per-key-reference.html` | Look up where any character lives |
-| `layouts/diagrams/` | SVG diagrams of each layer |
-| `analysis/` | Layout scoring tool, results, and two candidate improvements |
+| `firmware/build/` | Prebuilt `.uf2` of the current firmware |
+| `trainer/index.html` | Adaptive layout and combo trainer. Open it in any browser; progress saves in that browser. |
+| `layouts/heatmaps/` | Vector heatmap of every layer: how often each key is used, same-finger repeats, and every combo |
+| `layouts/LAYERS.md` | Every layer and combo, generated from `keymap.c` (the source of truth) |
+| `layouts/per-key-reference.html` | Searchable lookup: where any character or command lives |
+| `analysis/` | The optimizer, its model, and the results behind this layout |
 
 ## Base layer
 
 ```
       C1  C2  C3  C4  C5  C6
-R1    ;   B   W   F   G   Y
-R2    ,   D   L   S   H   I
-R3    '   A   E   T   N   O    ← home (fingers rest on A E T N)
-R4    .   P   M   C   R   U
+     pnk pnk rng mid idx idx
+R1    V   M   .   Y   W   K
+R2    L   S   O   I   D   G
+R3    R   N   A   E   T   B     ← home (fingers rest on N A E T)
+R4    F   H   ,   U   C   P
 
-Thumbs:  T1 Ctrl   T2 Alt   T3 Shift   T4 Space/hold NUM   T5 Bksp/hold SYM
+Thumbs:  T1 Ctrl (hold) / Win (tap)   T2 Alt   T3 Shift   T4 Space / hold NUM   T5 Bksp / hold SYM
 ```
 
-Letter combos (press both keys within 35 ms):
+![Base layer heatmap and combos](layouts/heatmaps/base.svg)
 
-- V = A+E
-- K = E+N
-- X = S+H
-- J = H+I
-- Z = .+P
-- Q = ;+B
+## Combos
 
-The full combo list (Enter, Tab, Esc, brackets, copy/paste, arrows and more) is in [`layouts/LAYERS.md`](layouts/LAYERS.md).
+Press both keys within 35 ms. Every combo sits on a key pair that English almost never types back to back, so fast rolls don't misfire.
+
+**Letters and punctuation**
+
+| Output | Keys | | Output | Keys |
+|---|---|---|---|---|
+| `'` | , + U | | `?` | , + C |
+| J | T + B | | `"` | Y + W |
+| Q | C + P | | `/` | Y + G |
+| X | F + H | | `;` | W + K |
+| Z | V + M | | | |
+
+**Pairs, editing and control**
+
+| Output | Keys | | Output | Keys |
+|---|---|---|---|---|
+| `()` (cursor inside) | W + D | | Enter | D + T |
+| `[]` (cursor inside) | B + P | | Tab | G + B |
+| `{}` (cursor inside) | V + L | | Esc | V + . |
+| `<>` (cursor inside) | K + G | | Ctrl+Space | Y + K |
+
+**Thumb chords:** T4+T5 → Enter, T3+T4 → `.`
+
+`:` is Shift plus the `;` combo, or hold T5 and press R2 C3.
+
+## Modifiers
+
+| Key | How |
+|---|---|
+| Ctrl | Hold T1 |
+| Windows | Tap T1, then the key (Win+E = tap T1, E). Tap T1 twice for the Start menu. |
+| Alt | Hold T2 |
+| Shift | Hold T3 |
+
+Undo, copy, paste, cut and select-all are Ctrl (hold T1) plus Z, C, V, X or A.
+
+## Symbol layer (hold T5)
+
+The symbol layer was placed by measured frequency in code. It also keeps symbols often typed together, such as `()`, `):` and `_=`, off the same finger.
+
+```
+ &  !  +  {  }  $
+ *  -  :  [  ]  @
+ #  _  (  )  =  %    ← home
+ |  <  >  /  \  `
+```
+
+`^` and `~` are on the operator layer.
+
+![Symbol layer heatmap](layouts/heatmaps/sym.svg)
 
 ## Layers and how to reach them
 
@@ -53,72 +98,64 @@ The full combo list (Enter, Tab, Esc, brackets, copy/paste, arrows and more) is 
 |---|---|
 | NUM (digits, F-keys) | Hold T4 |
 | SYM (symbols) | Hold T5 |
-| NAV (arrows, mouse) | Hold T5, then also hold T4 |
-| CFG (boot, RGB, F-keys) | From NAV, also hold R4 C5 |
+| NAV (arrows, Home/End, Del, Caps, mouse) | Hold T5, then also hold T4 |
+| CFG (boot, RGB) | From NAV, also hold R4 C5 |
 | OPRS (code operators) | Tap T4 four times (toggle) |
 | NUMPAD | Tap T5 four times, or hold T4+T5 for 0.5 s (toggle) |
-| GAME | Tap Ctrl four times, or hold `.`+`Y` for 0.5 s (toggle) |
-| WIN | Tap Alt four times (toggle) |
+| GAME | Hold `.` + `Y` for 0.5 s, or from CFG (toggle) |
+| WIN (Windows admin tools) | Tap Alt four times (toggle) |
 | CAT (status only) | Hold Ctrl+Alt+Shift for 0.5 s |
 
-To leave any toggled layer, long-press the encoder.
+To leave any toggled layer, long-press the encoder. Heatmaps of all layers are in [`layouts/heatmaps/`](layouts/heatmaps/).
 
-## Build
+## Flash
 
-Build with the [vial-qmk](https://github.com/vial-kb/vial-qmk) tree (Vial and VIA are disabled in `rules.mk`, so upstream QMK should also work):
+1. Put the keyboard into bootloader mode (see below). A drive named `RPI-RP2` appears.
+2. Copy `firmware/build/sofle_choc_maltronb_vial_promicro_rp2040.uf2` onto that drive. The keyboard reboots into the new firmware on its own.
+
+### Bootloader mode
+
+**From the keyboard:**
+
+1. Hold T5.
+2. While holding T5, also hold T4. This opens NAV.
+3. While holding both, also hold R4 C5. This opens CFG.
+4. Tap R1 C1 (top-left key). That key is `QK_BOOT` on CFG.
+
+**If the keymap is broken:** unplug the cable, hold the top-left key (R1 C1), and plug it back in. This is QMK bootmagic. It also clears saved settings such as RGB.
+
+### Build it yourself
+
+Use the [vial-qmk](https://github.com/vial-kb/vial-qmk) tree; Vial and VIA are disabled in `rules.mk`:
 
 ```sh
 cp -r firmware/maltronb_vial <qmk>/keyboards/sofle_choc/keymaps/
 qmk compile -kb sofle_choc -km maltronb_vial -e CONVERT_TO=promicro_rp2040
 ```
 
-This produces `sofle_choc_maltronb_vial_promicro_rp2040.uf2`. A prebuilt copy of the current firmware is in [`firmware/build/`](firmware/build/).
-
-## Flash
-
-1. Put the keyboard into bootloader mode (see below). A drive named `RPI-RP2` appears.
-2. Copy the `.uf2` file onto that drive. The keyboard reboots into the new firmware on its own.
-
-### Getting into bootloader mode
-
-**From the keyboard:**
-
-1. Hold T5.
-2. While holding T5, also hold T4. This opens NAV.
-3. While holding both, also hold R4 C5 (the `R` key position). This opens CFG.
-4. Tap R1 C1 (the `;` key position). That key is `QK_BOOT` on CFG.
-
-**If the keymap is broken:** unplug the USB cable, hold R1 C1 (top-left key), and plug it back in. This is QMK bootmagic. It also clears saved settings such as RGB.
-
 ## Trainer
 
-`trainer/index.html` is a single self-contained page. Features:
+`trainer/index.html` is a single self-contained page. It covers:
 
 - An adaptive drill that weights your weakest combos
-- Five learning phases, which you can pick freely
+- Five learning phases, which you can pick freely. Phase 1 drills the home row; phase 3 introduces combos one at a time: `'` → X → J → Q → Z → `;`.
 - Separate NUM and SYM map trainers
 - Per-character timing bars and an error breakdown
 - Spaced repetition of missed words
 - Blind mode
 - A daily goal
 
-Progress is stored in the browser's `localStorage`. Use **Export data** to back it up or move it to another browser.
+Progress is stored in the browser's `localStorage`; **Export data** backs it up. When the layout changes, per-key statistics reset once, because timings from the old layout no longer apply. Daily goal and history are kept.
 
-## Layout analysis
+## How the layout was chosen
 
-The current layout was designed by frequency and intuition, not by measurement. [`analysis/`](analysis/README.md) scores it on English prose and code.
+[`analysis/`](analysis/README.md) scores layouts on English prose and searches for the best one with simulated annealing. On English prose:
 
-The two biggest costs it finds:
-
-- About 15% of letter pairs are same-finger bigrams, mostly because I and O share the index finger's stretch column.
-- About 5.7% of letter pairs collide with a combo. E+N, E+T and T+N are the worst.
-
-The analysis also offers two candidates:
-
-- A **light-touch** version with three changes, which cuts same-finger pairs to about 8.5%.
-- A **fully re-optimized** layout, at about 4%.
-
-Neither candidate is in the firmware yet.
+| | Original layout | This layout |
+|---|---|---|
+| Same-finger letter pairs | 15.4% | 3.3% |
+| Pairs that can misfire a combo | 5.8% | 0.09% |
+| Key presses on the home row | 36% | 35% |
 
 ## License
 

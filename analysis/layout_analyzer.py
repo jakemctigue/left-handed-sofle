@@ -15,11 +15,20 @@ S = len(SYMS)
 SPACE = SI[" "]
 FINGER_OF_COL = {1: 0, 2: 0, 3: 1, 4: 2, 5: 3, 6: 3}
 FINGER_NAMES = ["pinky", "ring", "middle", "index", "thumb"]
-EFFORT = {  # per-key effort, my pick; home row R3 cheapest
+EFFORT_DEFAULT = {  # per-key effort, my pick; home row R3 cheapest
  1: [3.5, 2.6, 2.0, 1.8, 2.2, 3.0],
  2: [2.6, 1.6, 1.2, 1.1, 1.3, 2.0],
  3: [2.2, 1.0, 0.7, 0.6, 0.7, 1.6],
  4: [3.0, 2.0, 1.6, 1.4, 1.5, 2.4]}
+# Trained pinky and ring fingers (15 years of guitar): pinky and ring keys cost
+# about the same as middle/index; the outer pinky column is a cheap reach.
+# The index finger's inner stretch column and the top row stay costly. My pick.
+EFFORT_GUITARIST = {
+ 1: [2.0, 1.7, 1.6, 1.6, 1.8, 2.6],
+ 2: [1.4, 1.1, 1.0, 1.0, 1.1, 1.8],
+ 3: [1.0, 0.65, 0.6, 0.6, 0.65, 1.4],
+ 4: [1.6, 1.3, 1.2, 1.2, 1.3, 2.0]}
+EFFORT = EFFORT_GUITARIST
 KEYS = [(r, c) for r in range(1, 5) for c in range(1, 7)]
 KI = {k: i for i, k in enumerate(KEYS)}
 KEY_EFF = np.array([EFFORT[r][c - 1] for r, c in KEYS])

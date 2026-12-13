@@ -368,34 +368,33 @@ button.active-toggle { background: var(--panel-2); border-color: var(--warn); co
 // ═══════════════════════════════════════════════════════════
 const CORPUS = {
   word_lists: {
-    "V":["have","over","very","never","every","live","love","give","move","voice","value","view","serve","leave","evolve","observe","involve","available","verify","verbal","video","volume","visible","velocity","venture","vector","vintage","virtual","develop","driver","silver"],
-    "K":["make","take","work","like","look","ask","think","know","walk","talk","thank","kind","keep","key","book","kick","lock","pick","rock","stack","track","kernel","kitchen","kingdom","keyboard","knowledge","package","broken","market","network","thinking"],
+    "'":["don't", "can't", "won't", "it's", "i'm", "you're", "that's", "let's", "didn't", "isn't", "we're", "they're", "i'll", "i've", "wouldn't", "couldn't", "shouldn't", "doesn't", "haven't", "wasn't", "aren't", "here's", "there's", "what's", "who's", "she's", "he's", "we'll", "you'll"],
+    ";":["yes; no", "first; second", "it rained; we stayed", "x = 1; y = 2", "i came; i saw", "slow down; think", "wait; listen", "read it; then sign"],
     "X":["next","box","six","tax","mix","fix","max","extra","exit","index","expert","export","exact","maximum","matrix","complex","context","example","exchange","extreme","oxygen","flexible","execute","expand","extend","experience","explain","explore"],
     "J":["just","join","job","jump","json","java","enjoy","major","project","object","subject","reject","inject","adjust","journal","jacket","journey","junior","jungle","juice","junction","justify","judge","jury"],
     "Z":["zero","zone","size","maze","doze","realize","organize","analyze","optimize","visualize","zigzag","frozen","puzzle","pizza","wizard","dozen","lazy","amazing","crazy","fuzzy","horizon","magazine","recognize","authorize","minimize"],
     "Q":["queue","quick","quiet","quite","quest","query","equal","quote","quirk","quiz","squad","square","qualify","quality","quantity","question","request","require","inquiry","unique","liquid","frequent","sequence","adequate","acquire","technique","quotient"],
     "?":["how are you?","what is this?","where did it go?","who knows?","why now?","can we?","do you think so?","really?","is that right?","what next?"],
     "\"":["\"hello\"","\"yes\"","she said \"no\"","he wrote \"done\"","\"true\"","\"false\"","\"start\"","\"end\""],
-    ":":["time: now","name: alice","note: read it","key: value","log: started","todo: ship it","def main():","class Node:","if x: y"],
     "/":["a/b","true/false","on/off","in/out","/home/user","/var/log","src/main","either/or","yes/no"]
   },
-  phase1: ["one","ten","tan","net","not","ton","oat","eat","tea","ant","ate","toe","eon","tote","neon","note","tone","neat","teen","ante","atone","anon","onto","none","tent","tenet","noon","annex"],
-  phase2: ["the","that","this","with","from","have","they","would","there","their","which","been","more","will","when","were","what","your","said","each","other","about","some","into","time","could","these","look","most","over","such","also","back","after","come","its","well","only","think","know","good","work","part","play","help","turn","much","move","hand","high","place","hold","real","life","feel","fact","read","need","open","land","both","mile","late","light","road","blue","full","cost","told","form","heat","plan","rate","care","lead","walk","left","long","step","stop"],
+  phase1: ["ant", "eat", "tan", "net", "tea", "ate", "bat", "tab", "bet", "rat", "art", "tar", "ear", "era", "are", "rent", "bear", "beat", "bent", "bran", "barn", "tern", "rant", "rate", "tear", "bare", "near", "earn", "beer", "tree", "ban", "tent", "treat", "enter", "banner", "barren", "berate", "tenant", "teenager"],
+  phase2: ["the", "that", "this", "with", "from", "have", "they", "would", "there", "their", "which", "been", "more", "will", "when", "were", "what", "your", "said", "each", "other", "about", "some", "into", "time", "could", "these", "look", "most", "over", "such", "also", "back", "after", "come", "its", "well", "only", "think", "know", "good", "work", "part", "play", "help", "turn", "much", "move", "hand", "high", "place", "hold", "real", "life", "feel", "fact", "read", "need", "open", "land", "both", "mile", "late", "light", "road", "blue", "full", "cost", "told", "form", "heat", "plan", "rate", "care", "lead", "walk", "left", "long", "step", "stop"],
   phase3: {
-    V:  ["have","give","live","love","very","over","ever","move","view","voice","every","evolve","serve","drive","prove","brave","curve","above","value","involve","develop","silver","verify"],
-    VK: ["make","take","like","look","work","think","know","very","have","live","kind","keep","key","book","voice","walk","talk","thank","value","evolve"],
-    VKX:["next","fix","box","six","tax","mix","max","extra","exit","expert","complex","matrix","index","exact","maximum","have","very","make","like","evolve","kind","example"],
-    VKXJ:["just","join","job","jump","enjoy","major","project","object","adjust","very","have","make","complex","next","kind","live","voice","judge","journey","jungle"],
-    VKXJZ:["zero","zone","size","maze","realize","optimize","very","have","make","just","next","complex","amazing","analyze","lazy","frozen","puzzle","dozen","look","work"],
-    VKXJZQ:["quick","quiet","quite","quest","query","equal","quote","unique","qualify","request","require","sequence","very","have","make","just","zero","next","complex","amazing","liquid","frequent"]
+    "'": ["don't", "can't", "won't", "it's", "i'm", "you're", "that's", "let's", "didn't", "isn't", "we're", "they're", "i'll", "i've", "wouldn't", "couldn't", "shouldn't", "doesn't", "haven't", "wasn't", "aren't", "here's", "there's", "what's", "who's", "she's", "he's", "we'll", "you'll"],
+    "'X": ["next", "box", "six", "tax", "mix", "fix", "max", "extra", "exit", "index", "expert", "export", "exact", "complex", "context", "example", "explain", "explore", "don't", "can't", "won't", "it's", "i'm"],
+    "'XJ": ["just", "join", "job", "jump", "enjoy", "major", "project", "object", "subject", "adjust", "journal", "journey", "judge", "jury", "don't", "can't", "won't", "it's", "i'm", "next", "box", "six", "tax", "mix"],
+    "'XJQ": ["quick", "quiet", "quite", "quest", "query", "equal", "quote", "square", "quality", "question", "request", "require", "unique", "liquid", "sequence", "don't", "can't", "won't", "it's", "i'm", "next", "box", "six", "tax", "mix", "just", "join", "job", "jump", "enjoy"],
+    "'XJQZ": ["zero", "zone", "size", "maze", "realize", "organize", "analyze", "frozen", "puzzle", "pizza", "wizard", "dozen", "lazy", "amazing", "crazy", "don't", "can't", "won't", "it's", "i'm", "next", "box", "six", "tax", "mix", "just", "join", "job", "jump", "enjoy", "quick", "quiet", "quite", "quest", "query"],
+    "'XJQZ;": ["yes; no", "first; second", "it rained; we stayed", "x = 1; y = 2", "i came; i saw", "slow down; think", "wait; listen", "read it; then sign", "don't", "can't", "won't", "it's", "i'm", "next", "box", "six", "tax", "mix", "just", "join", "job", "jump", "enjoy", "quick", "quiet", "quite", "quest", "query", "zero", "zone", "size", "maze", "realize"]
   },
   phrases_high_combo:["every move is observable","we have evolved every voice","just verify the unique sequence","the maximum index is exact","next quarter we acquire equipment","the keyboard analyzes the keystrokes","optimize the matrix and visualize results","execute the example sequence quickly","the experiment requires unique objects","recognize the pattern and adjust","package the project and ship the box","verify the kernel knows the key","a quick brown fox jumps over the lazy dog","pack my box with five dozen liquor jugs","jinxed wizards pluck ivy from the big quilt"],
   phrases_base:["the quick test","open the door","press the key","read this line","note the time","send the file","load the data","set the value","check the input","try this method","see the screen","change the color","finish the work","find the answer","help me think","show the path","list the items","add to the list","plan the next step","work through it"],
   phrases_code:["def main():","return result","if not none:","while true:","import os","fix this bug","parse the input","check the type","set the flag","get the value","init the state","load the config","save the result","log the error"],
   phrases_thumb:["go now.","try this.","send help.","wait here.","good idea.","all done.","right now.","on the way."],
   ngrams: {
-    "V":["ve ve ve","av av av","ive ive ive","ove ove ove","very very","give live love","have ever serve","ve av ive ove eve"],
-    "K":["ke ke ke","ak ak ak","ake ake ake","ink ink ink","ook ook ook","make take like","work think look know","ake ink ook ank"],
+    "'":["n't n't n't","'s 's 's","'re 'll 've","it's it's","don't can't won't","i'm i'll i've"],
+    ";":["a; b; c","x; y; z","1; 2; 3","one; two","stop; go"],
     "X":["ex ex ex","ax ax ax","ix ix ix","next exit fix","extra exact index","box six tax mix","ex ax ix ox ux"],
     "J":["jo jo jo","ju ju ju","just join job","enjoy major project","object adjust judge","jo ju oj aj"],
     "Z":["ze ze ze","oz oz oz","ize ize ize","zero zone size","realize organize","amazing crazy lazy","ze oz ize aze"],
@@ -413,45 +412,101 @@ const CORPUS = {
   ],
   // SYM MAP trainer: symbol sequences (hold T5 to access SYM layer)
   symmap: [
-    "!@#","$%^","( )","[ ]","{ }","< >",
-    "!@#$%^","()[]{}","<>()","!= ==","+ - *","= _ ~",
-    "\\ | /","` ` `","? ? ?","\" \" \"",
-    "($)","[!]","{@}","<#>","(%)","[^]",
-    "a=b","x!=y","p|q","m&n" ,"$var","#tag","@user","!flag",
-    "(x)","[y]","{z}","<t>","x*y","a+b","c-d","e=f",
-    "~/.config","`code`","\"str\"","|pipe|","\\path\\","?query"
+    "!@#",
+    "( )",
+    "[ ]",
+    "{ }",
+    "< >",
+    "()[]{}",
+    "<>()",
+    "!= ==",
+    "+ - *",
+    "\\ | /",
+    "` ` `",
+    "? ? ?",
+    "\" \" \"",
+    "($)",
+    "[!]",
+    "{@}",
+    "<#>",
+    "(%)",
+    "a=b",
+    "x!=y",
+    "p|q",
+    "m&n",
+    "$var",
+    "#tag",
+    "@user",
+    "!flag",
+    "(x)",
+    "[y]",
+    "{z}",
+    "<t>",
+    "x*y",
+    "a+b",
+    "c-d",
+    "e=f",
+    "`code`",
+    "\"str\"",
+    "|pipe|",
+    "\\path\\",
+    "?query",
+    "[]{}()<>",
+    "a_b = c",
+    "x == y",
+    "#tag @user",
+    "$path%",
+    "a | b & c",
+    "*ptr",
+    "`cmd`",
+    "f(x[i])",
+    "{key: val}",
+    "<a/b\\c>",
+    "!done"
   ]
 };
 
-const COMBO_LIST = ['V','K','X','J','Z','Q','?','"',':','/'];
+const COMBO_LIST = ["'",'X','J','Q','Z',';','?','"','/'];
 
 // ═══════════════════════════════════════════════════════════
 // POSITION MAPS — BASE, NUM layer, SYM layer
 // rows 1-4, cols 1-6
 // ═══════════════════════════════════════════════════════════
+// BASE (English-optimized): V M . Y W K | L S O I D G | R N A E T B | F H , U C P
 const POSITIONS = {
-  ';':{type:'single',row:1,col:1}, 'b':{type:'single',row:1,col:2},
-  'w':{type:'single',row:1,col:3}, 'f':{type:'single',row:1,col:4},
-  'g':{type:'single',row:1,col:5}, 'y':{type:'single',row:1,col:6},
-  ',':{type:'single',row:2,col:1}, 'd':{type:'single',row:2,col:2},
-  'l':{type:'single',row:2,col:3}, 's':{type:'single',row:2,col:4},
-  'h':{type:'single',row:2,col:5}, 'i':{type:'single',row:2,col:6},
-  "'":{type:'single',row:3,col:1}, 'a':{type:'single',row:3,col:2},
-  'e':{type:'single',row:3,col:3}, 't':{type:'single',row:3,col:4},
-  'n':{type:'single',row:3,col:5}, 'o':{type:'single',row:3,col:6},
-  '.':{type:'single',row:4,col:1}, 'p':{type:'single',row:4,col:2},
-  'm':{type:'single',row:4,col:3}, 'c':{type:'single',row:4,col:4},
-  'r':{type:'single',row:4,col:5}, 'u':{type:'single',row:4,col:6},
-  'v':{type:'combo',combo:['A','E'],positions:[{row:3,col:2},{row:3,col:3}]},
-  'k':{type:'combo',combo:['E','N'],positions:[{row:3,col:3},{row:3,col:5}]},
-  'x':{type:'combo',combo:['S','H'],positions:[{row:2,col:4},{row:2,col:5}]},
-  'j':{type:'combo',combo:['H','I'],positions:[{row:2,col:5},{row:2,col:6}]},
-  'z':{type:'combo',combo:['.','P'],positions:[{row:4,col:1},{row:4,col:2}]},
-  'q':{type:'combo',combo:[';','B'],positions:[{row:1,col:1},{row:1,col:2}]},
-  '?':{type:'combo',combo:['W','F'],positions:[{row:1,col:3},{row:1,col:4}]},
-  '"':{type:'combo',combo:['B','W'],positions:[{row:1,col:2},{row:1,col:3}]},
-  ':':{type:'combo',combo:['F','G'],positions:[{row:1,col:4},{row:1,col:5}]},
-  '/':{type:'combo',combo:['G','Y'],positions:[{row:1,col:5},{row:1,col:6}]},
+  "v":{type:'single',row:1,col:1},
+  "m":{type:'single',row:1,col:2},
+  ".":{type:'single',row:1,col:3},
+  "y":{type:'single',row:1,col:4},
+  "w":{type:'single',row:1,col:5},
+  "k":{type:'single',row:1,col:6},
+  "l":{type:'single',row:2,col:1},
+  "s":{type:'single',row:2,col:2},
+  "o":{type:'single',row:2,col:3},
+  "i":{type:'single',row:2,col:4},
+  "d":{type:'single',row:2,col:5},
+  "g":{type:'single',row:2,col:6},
+  "r":{type:'single',row:3,col:1},
+  "n":{type:'single',row:3,col:2},
+  "a":{type:'single',row:3,col:3},
+  "e":{type:'single',row:3,col:4},
+  "t":{type:'single',row:3,col:5},
+  "b":{type:'single',row:3,col:6},
+  "f":{type:'single',row:4,col:1},
+  "h":{type:'single',row:4,col:2},
+  ",":{type:'single',row:4,col:3},
+  "u":{type:'single',row:4,col:4},
+  "c":{type:'single',row:4,col:5},
+  "p":{type:'single',row:4,col:6},
+  ";":{type:'combo',combo:["W","K"],positions:[{row:1,col:5},{row:1,col:6}]},
+  "z":{type:'combo',combo:["V","M"],positions:[{row:1,col:1},{row:1,col:2}]},
+  "q":{type:'combo',combo:["C","P"],positions:[{row:4,col:5},{row:4,col:6}]},
+  "x":{type:'combo',combo:["F","H"],positions:[{row:4,col:1},{row:4,col:2}]},
+  "j":{type:'combo',combo:["T","B"],positions:[{row:3,col:5},{row:3,col:6}]},
+  "'":{type:'combo',combo:[",","U"],positions:[{row:4,col:3},{row:4,col:4}]},
+  "?":{type:'combo',combo:[",","C"],positions:[{row:4,col:3},{row:4,col:5}]},
+  "\"":{type:'combo',combo:["Y","W"],positions:[{row:1,col:4},{row:1,col:5}]},
+  "/":{type:'combo',combo:["Y","G"],positions:[{row:1,col:4},{row:2,col:6}]},
   ' ':{type:'thumb',label:'T4'}
 };
 
@@ -470,33 +525,32 @@ const NUM_POSITIONS = {
   ' ':{type:'thumb',label:'T4'}
 };
 
-// SYM layer (hold T5):
-// R1: ( [ { < > )   R2: " ` \ / | ?   R3: ! @ # $ % ^   R4: + - * = _ ~
+// SYM layer (hold T5), frequency- and same-finger-optimized: & ! + { } $ | * - : [ ] @ | # _ ( ) = % | | < > / \ `
 const SYM_POSITIONS = {
-  '(':{type:'layer',layer:'SYM',hold:'T5',row:1,col:1},
-  '[':{type:'layer',layer:'SYM',hold:'T5',row:1,col:2},
-  '{':{type:'layer',layer:'SYM',hold:'T5',row:1,col:3},
-  '<':{type:'layer',layer:'SYM',hold:'T5',row:1,col:4},
-  '>':{type:'layer',layer:'SYM',hold:'T5',row:1,col:5},
-  ')':{type:'layer',layer:'SYM',hold:'T5',row:1,col:6},
-  '"':{type:'layer',layer:'SYM',hold:'T5',row:2,col:1},
-  '`':{type:'layer',layer:'SYM',hold:'T5',row:2,col:2},
-  '\\':{type:'layer',layer:'SYM',hold:'T5',row:2,col:3},
-  '/':{type:'layer',layer:'SYM',hold:'T5',row:2,col:4},
-  '|':{type:'layer',layer:'SYM',hold:'T5',row:2,col:5},
-  '?':{type:'layer',layer:'SYM',hold:'T5',row:2,col:6},
-  '!':{type:'layer',layer:'SYM',hold:'T5',row:3,col:1},
-  '@':{type:'layer',layer:'SYM',hold:'T5',row:3,col:2},
-  '#':{type:'layer',layer:'SYM',hold:'T5',row:3,col:3},
-  '$':{type:'layer',layer:'SYM',hold:'T5',row:3,col:4},
-  '%':{type:'layer',layer:'SYM',hold:'T5',row:3,col:5},
-  '^':{type:'layer',layer:'SYM',hold:'T5',row:3,col:6},
-  '+':{type:'layer',layer:'SYM',hold:'T5',row:4,col:1},
-  '-':{type:'layer',layer:'SYM',hold:'T5',row:4,col:2},
-  '*':{type:'layer',layer:'SYM',hold:'T5',row:4,col:3},
-  '=':{type:'layer',layer:'SYM',hold:'T5',row:4,col:4},
-  '_':{type:'layer',layer:'SYM',hold:'T5',row:4,col:5},
-  '~':{type:'layer',layer:'SYM',hold:'T5',row:4,col:6},
+  "&":{type:'layer',layer:'SYM',hold:'T5',row:1,col:1},
+  "!":{type:'layer',layer:'SYM',hold:'T5',row:1,col:2},
+  "+":{type:'layer',layer:'SYM',hold:'T5',row:1,col:3},
+  "{":{type:'layer',layer:'SYM',hold:'T5',row:1,col:4},
+  "}":{type:'layer',layer:'SYM',hold:'T5',row:1,col:5},
+  "$":{type:'layer',layer:'SYM',hold:'T5',row:1,col:6},
+  "*":{type:'layer',layer:'SYM',hold:'T5',row:2,col:1},
+  "-":{type:'layer',layer:'SYM',hold:'T5',row:2,col:2},
+  ":":{type:'layer',layer:'SYM',hold:'T5',row:2,col:3},
+  "[":{type:'layer',layer:'SYM',hold:'T5',row:2,col:4},
+  "]":{type:'layer',layer:'SYM',hold:'T5',row:2,col:5},
+  "@":{type:'layer',layer:'SYM',hold:'T5',row:2,col:6},
+  "#":{type:'layer',layer:'SYM',hold:'T5',row:3,col:1},
+  "_":{type:'layer',layer:'SYM',hold:'T5',row:3,col:2},
+  "(":{type:'layer',layer:'SYM',hold:'T5',row:3,col:3},
+  ")":{type:'layer',layer:'SYM',hold:'T5',row:3,col:4},
+  "=":{type:'layer',layer:'SYM',hold:'T5',row:3,col:5},
+  "%":{type:'layer',layer:'SYM',hold:'T5',row:3,col:6},
+  "|":{type:'layer',layer:'SYM',hold:'T5',row:4,col:1},
+  "<":{type:'layer',layer:'SYM',hold:'T5',row:4,col:2},
+  ">":{type:'layer',layer:'SYM',hold:'T5',row:4,col:3},
+  "/":{type:'layer',layer:'SYM',hold:'T5',row:4,col:4},
+  "\\":{type:'layer',layer:'SYM',hold:'T5',row:4,col:5},
+  "`":{type:'layer',layer:'SYM',hold:'T5',row:4,col:6},
   ' ':{type:'thumb',label:'T4'}
 };
 
@@ -583,6 +637,7 @@ function generateComboLabel(char, mode) {
 // Secondary: window.storage (Claude artifact API when available)
 // ═══════════════════════════════════════════════════════════
 const STATE_KEY='sofle_trainer_v3';
+const LAYOUT_ID='english-guitarist-2026-12';
 let memBackend='none';
 
 let state={
@@ -594,7 +649,7 @@ let state={
   todayPrompts:0, todayCharCount:0, todayCorrectChars:0,
   todayStart:Date.now(), lastSessionDate:null,
   blindMode:false, lastTimings:[],
-  sessionMedians:[], phaseHistory:[], phasePrompts:{}, phaseQualify:{}
+  sessionMedians:[], phaseHistory:[], phasePrompts:{}, phaseQualify:{}, layoutId:LAYOUT_ID
 };
 
 function saveState(){
@@ -628,6 +683,13 @@ async function loadState(){
   }
   if(loaded){
     state=Object.assign(state,loaded);
+    if(loaded.layoutId!==LAYOUT_ID){
+      // New key layout: timings and mastery from the old layout no longer apply.
+      state.comboStats={}; state.charStats={}; state.sm2Cards={}; state.sessionMedians=[];
+      state.phase=1; state.phaseStep=0; state.phaseWindow=[]; state.phaseQualify={}; state.phasePrompts={};
+      state.phaseHistory.push({date:new Date().toDateString(),fromPhase:1,fromStep:0,toPhase:1,toStep:0,how:'new layout'});
+      state.layoutId=LAYOUT_ID;
+    }
     state.sessionCount=0; state.streak=0; state.sessionStart=Date.now();
     const today=new Date().toDateString();
     if(state.lastSessionDate!==today){
@@ -713,17 +775,17 @@ function recordComboResult(c,time,hadError){
 // PHASES — fully selectable
 // ═══════════════════════════════════════════════════════════
 const PHASE_DEFS=[
-  {id:1,name:'HOME ROW',    desc:'A E T N O — building the map',              words:()=>CORPUS.phase1},
+  {id:1,name:'HOME ROW',    desc:'N A E T + R B — building the map',              words:()=>CORPUS.phase1},
   {id:2,name:'ALL ROWS',    desc:'Full keyboard — no rare combos',            words:()=>CORPUS.phase2},
   {id:3,name:'COMBO INTRO', desc:'One combo at a time',                        words:()=>phaseThreeWords()},
   {id:4,name:'ADAPTIVE',    desc:'Full adaptive — all combos mixed',           words:null},
   {id:5,name:'NATURAL TEXT',desc:'Phrases and code — try blind mode',          words:()=>[...CORPUS.phrases_high_combo,...CORPUS.phrases_code]},
 ];
-const PHASE3_STEPS=['V','VK','VKX','VKXJ','VKXJZ','VKXJZQ'];
+const PHASE3_STEPS=["'", "'X", "'XJ", "'XJQ", "'XJQZ", "'XJQZ;"];
 
 function phaseThreeWords(){
   const key=PHASE3_STEPS[Math.min(state.phaseStep,PHASE3_STEPS.length-1)];
-  return CORPUS.phase3[key]||CORPUS.phase3['V'];
+  return CORPUS.phase3[key]||CORPUS.phase3["'"];
 }
 function phaseLabel(){
   if(state.phase===3){
@@ -801,14 +863,14 @@ function generateExercise(){
       }
       case 'ngram': {
         const c=pickCombo();
-        text=randFrom(CORPUS.ngrams[c]||CORPUS.ngrams['V']); target=c;
+        text=randFrom(CORPUS.ngrams[c]||CORPUS.ngrams["'"]); target=c;
         break;
       }
       case 'nummap': { text=randFrom(CORPUS.nummap); break; }
       case 'symmap': { text=randFrom(CORPUS.symmap); break; }
       case 'combos': { const c=pickCombo(); text=randFrom(CORPUS.word_lists[c]); target=c; break; }
       case 'punctuation': {
-        const p=randFrom(['?','"',':','/']);
+        const p=randFrom(['?','"','/',';']);
         text=randFrom(CORPUS.word_lists[p]); target=p; break;
       }
       case 'phrases': { text=randFrom([...CORPUS.phrases_high_combo,...CORPUS.phrases_base,...CORPUS.phrases_thumb]); break; }
