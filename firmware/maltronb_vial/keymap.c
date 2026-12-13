@@ -6,7 +6,7 @@
 #include QMK_KEYBOARD_H
 
 // ─── Layers ───────────────────────────────────────────────────
-enum layers { _BASE=0, _NUM, _SYM, _NAV, _CFG, _CAT, _GAME, _NUMPAD, _WIN, _OPRS };
+enum layers { _BASE=0, _NUM, _SYM, _NAV, _CFG, _CAT, _GAME, _NUMPAD, _OPRS };
 
 // ─── Custom keycodes ──────────────────────────────────────────
 enum custom_keycodes {
@@ -14,28 +14,6 @@ enum custom_keycodes {
     CK_GAMETOG,
     CK_CATTOG,
     CK_NUMPADTOG,
-    CK_WINTOG,
-    // Windows admin macros (stock Windows 11)
-    CK_W_COMPMGMT, CK_W_SERVICES, CK_W_DEVMGMT, CK_W_DISKMGMT,
-    CK_W_EVENTVWR, CK_W_PERFMON,  CK_W_TASKSCHD, CK_W_LUSRMGR,
-    CK_W_GPEDIT,   CK_W_SECPOL,   CK_W_WF,       CK_W_WMIMGMT,
-    CK_W_FSMGMT,   CK_W_CERTMGR,  CK_W_CERTLM,   CK_W_TPM,
-    CK_W_PRINTMGR, CK_W_VIRTMGMT, CK_W_OPTFEAT,  CK_W_TASKMGR,
-    CK_W_REGEDIT,  CK_W_NCPA,     CK_W_MMSYS,    CK_W_MMSYSREC,
-    CK_W_SYSDM,    CK_W_APPWIZ,   CK_W_INETCPL,  CK_W_POWERCFG,
-    CK_W_TIMEDATE, CK_W_NETPLWIZ,
-    // Modern Settings URIs
-    CK_W_SET_DISPLAY, CK_W_SET_BT, CK_W_SET_NET, CK_W_SET_UPDATE,
-    CK_W_SET_APPS,    CK_W_SET_DEFENDER, CK_W_SET_SOUND, CK_W_SET_ABOUT,
-    CK_W_SET_DISKS,
-    // RSAT domain admin
-    CK_W_DSA, CK_W_DSSITE, CK_W_DOMAIN, CK_W_ADSIEDIT,
-    CK_W_GPMC, CK_W_DNSMGMT, CK_W_DHCPMGMT, CK_W_DFSMGMT, CK_W_RSOP,
-    // Dev shells / tools
-    CK_W_PWSH,    CK_W_PWSH_ADMIN,
-    CK_W_VSCODE,  CK_W_CLAUDE,  CK_W_CODEX,
-    CK_W_AWS,     CK_W_AZ,      CK_W_DOCTL,    CK_W_GH,
-    CK_W_SCOOP,   CK_W_SYNAPSE,
     // Operator layer custom keycodes — multi-char operators
     CK_OP_FDIV,    // //
     CK_OP_WALRUS,  // :=
@@ -154,7 +132,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_NO,KC_NO,KC_NO,KC_NO,KC_NO,KC_NO,
     KC_NO,KC_NO,KC_NO,KC_NO,KC_NO,KC_NO,
     KC_NO,KC_NO,KC_NO,KC_NO,KC_NO,CK_CATTOG,
-    KC_MUTE,KC_NO,
+    CK_ENC,KC_NO,
     KC_NO,KC_NO,KC_NO,KC_NO,KC_NO,KC_NO,
     KC_NO,KC_NO,KC_NO,KC_NO,KC_NO,
     KC_NO,KC_NO,KC_NO,KC_NO,KC_NO
@@ -175,19 +153,19 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_LSFT,KC_A,   KC_S,   KC_D,   KC_F,   KC_G,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
     KC_LCTL,KC_Z,   KC_X,   KC_C,   KC_V,   KC_Y,
-    KC_MUTE,KC_NO,
+    CK_ENC,KC_NO,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
     CK_GAMETOG,KC_LALT,KC_SPC,KC_ENT,KC_BSPC,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO
 ),
 
 // _NUMPAD: full-takeover layer — calculator/data-entry style
-// Triple-tap LSFT (T2 thumb) toggles on/off
+// Toggle on/off: hold Ctrl thumb + Bksp thumb together for 0.5 s
 // R1: NUM_LOCK  /  *  -  PRINT_SCREEN  PAUSE
 // R2: 7  8  9  +  PG_UP  PG_DOWN
 // R3: 4  5  6  NUMPAD_ENTER  HOME  END
 // R4: 1  2  3  .  DEL  INS
-// Thumbs: 0  LSFT  LCTL  NUMPAD_TOG  NUMPAD_TOG (exit)
+// Thumbs: 0  LSFT  LCTL  Space/NUM  Bksp/SYM
 [_NUMPAD] = LAYOUT(
     KC_NUM, KC_PSLS,KC_PAST,KC_PMNS,KC_PSCR,KC_PAUS,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
@@ -196,34 +174,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_P4,  KC_P5,  KC_P6,  KC_PENT,KC_HOME,KC_END,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
     KC_P1,  KC_P2,  KC_P3,  KC_PDOT,KC_DEL, KC_INS,
-    KC_MUTE,KC_NO,
+    CK_ENC,KC_NO,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
     KC_P0,  KC_LSFT,KC_LCTL,LT(_NUM,KC_SPC),LT(_SYM,KC_BSPC),
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO
 ),
 
-// _WIN: Windows admin & dev power-user layer
-// Entry: Ctrl+Alt+Shift+W held 900ms (rare chord, never accidentally typed)
-// Each key sends Win+R → command → Enter via SEND_STRING
-// Row 0 (top):     Modern Settings URIs
-// Row 1:           Classic Control Panel .cpl applets
-// Row 2 (HOME):    Most-used MSC consoles (best ergonomics)
-// Row 3 (bottom):  Security + RSAT domain admin
-// Thumbs:          CTL ALT SFT EXIT EXIT
-[_WIN] = LAYOUT(
-    CK_W_SET_APPS,   CK_W_SET_UPDATE, CK_W_SET_NET,    CK_W_SET_BT,     CK_W_SET_DISPLAY,CK_W_SET_ABOUT,
-    KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
-    CK_W_NCPA,       CK_W_MMSYS,      CK_W_POWERCFG,   CK_W_TIMEDATE,   CK_W_INETCPL,    CK_W_APPWIZ,
-    KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
-    CK_W_COMPMGMT,   CK_W_SERVICES,   CK_W_TASKMGR,    CK_W_DEVMGMT,    CK_W_EVENTVWR,   CK_W_TASKSCHD,
-    KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
-    CK_W_GPEDIT,     CK_W_SECPOL,     CK_W_WF,         CK_W_DSA,        CK_W_GPMC,       CK_W_DNSMGMT,
-    KC_MUTE,KC_NO,
-    KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
-    KC_LCTL,KC_LALT,KC_LSFT,CK_WINTOG,CK_WINTOG,
-    KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO
-),
-
+// _OPRS: multi-character operators.
+// Toggle on/off: hold Ctrl thumb + Space thumb together for 0.5 s
 [_OPRS] = LAYOUT(
     KC_PLUS,KC_MINS,KC_ASTR,KC_SLSH,KC_PERC,CK_OP_POW,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
@@ -232,7 +190,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     CK_OP_AND,CK_OP_OR,KC_EXLM,KC_AMPR,KC_PIPE,KC_CIRC,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
     CK_OP_LSH,CK_OP_RSH,KC_TILD,CK_OP_FDIV,CK_OP_WALRUS,CK_OP_AT,
-    KC_MUTE,KC_NO,
+    CK_ENC,KC_NO,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,
     CK_OP_ARROW,CK_OP_DCOL,CK_OP_INC,CK_OP_DEC,KC_TRNS,
     KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO
@@ -250,7 +208,6 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     [_CAT] ={ENCODER_CCW_CW(KC_VOLD,KC_VOLU)},
     [_GAME]={ENCODER_CCW_CW(KC_VOLD,KC_VOLU)},
     [_NUMPAD]={ENCODER_CCW_CW(KC_PGUP,KC_PGDN)},
-    [_WIN]   ={ENCODER_CCW_CW(KC_VOLD,KC_VOLU)},
     [_OPRS]  ={ENCODER_CCW_CW(KC_VOLD,KC_VOLU)},
 };
 #endif
@@ -277,6 +234,12 @@ static void pulse2(uint8_t r1, uint8_t c1, uint8_t r2, uint8_t c2) {
     pulse_until = timer_read32() + 300;
 }
 
+// Layer-toggle chords armed by the CB_T1T4_OPRS / CB_T1T5_NPAD combos.
+enum { MC_NONE=0, MC_OPRS, MC_NPAD };
+static uint8_t  mode_chord   = MC_NONE;
+static uint32_t mode_chord_t = 0;
+#define MODE_CHORD_MS 300   // after COMBO_HOLD_TERM (200 ms) → 0.5 s total
+
 // ─── Combos ───────────────────────────────────────────────────
 // Generated from analysis/final_layout.json. Every letter-key combo sits on a
 // key pair that English almost never types back to back (see analysis/), so
@@ -287,6 +250,8 @@ enum combo_events {
     CB_L_SCLN, CB_L_Z, CB_L_Q, CB_L_X, CB_L_J, CB_L_QUOT, CB_ENT, CB_QUES, CB_DQUO, CB_PAREN, CB_TAB, CB_ESC, CB_SLSH, CB_BRACK, CB_BRACE, CB_AUTOC, CB_ANGLE,
     CB_T4T5_ENT,    // T4+T5 → Enter
     CB_T3T4_DOT,    // T3+T4 → .
+    CB_T1T4_OPRS,   // T1+T4 held 0.5 s → toggle operator layer
+    CB_T1T5_NPAD,   // T1+T5 held 0.5 s → toggle numpad layer
     COMBO_LENGTH
 };
 uint16_t COMBO_LEN = COMBO_LENGTH;
@@ -310,6 +275,8 @@ static const uint16_t PROGMEM c_autoc[] = {KC_Y, KC_K, COMBO_END}; // Ctrl+Space
 static const uint16_t PROGMEM c_angle[] = {KC_K, KC_G, COMBO_END}; // <> = K+G
 static const uint16_t PROGMEM c_t4t5_ent[] = {LT(_NUM,KC_SPC), LT(_SYM,KC_BSPC), COMBO_END};
 static const uint16_t PROGMEM c_t3t4_dot[] = {KC_LSFT, LT(_NUM,KC_SPC), COMBO_END};
+static const uint16_t PROGMEM c_t1t4_oprs[] = {LCTL_T(KC_F23), LT(_NUM,KC_SPC), COMBO_END};
+static const uint16_t PROGMEM c_t1t5_npad[] = {LCTL_T(KC_F23), LT(_SYM,KC_BSPC), COMBO_END};
 
 combo_t key_combos[] = {
     [CB_L_SCLN] = COMBO(c_l_scln, KC_NO),
@@ -331,9 +298,26 @@ combo_t key_combos[] = {
     [CB_ANGLE] = COMBO(c_angle, KC_NO),
     [CB_T4T5_ENT] = COMBO(c_t4t5_ent, KC_NO),
     [CB_T3T4_DOT] = COMBO(c_t3t4_dot, KC_NO),
+    [CB_T1T4_OPRS] = COMBO(c_t1t4_oprs, KC_NO),
+    [CB_T1T5_NPAD] = COMBO(c_t1t5_npad, KC_NO),
 };
 
+// The two layer-toggle chords only fire after both thumbs are held
+// COMBO_HOLD_TERM; a quicker press is replayed as the two ordinary keys.
+bool get_combo_must_hold(uint16_t combo_index, combo_t *combo) {
+    return combo_index == CB_T1T4_OPRS || combo_index == CB_T1T5_NPAD;
+}
+
 void process_combo_event(uint16_t combo_index, bool pressed) {
+    if (combo_index == CB_T1T4_OPRS || combo_index == CB_T1T5_NPAD) {
+        if (pressed) {
+            mode_chord   = (combo_index == CB_T1T4_OPRS) ? MC_OPRS : MC_NPAD;
+            mode_chord_t = timer_read32();
+        } else {
+            mode_chord = MC_NONE;   // released before 0.5 s: nothing happens
+        }
+        return;
+    }
     if (!pressed) return;
     switch (combo_index) {
         case CB_L_SCLN: tap_code(KC_SCLN); pulse2(0,4,0,5); break;
@@ -388,8 +372,8 @@ static bool socd_handle(uint16_t kc, bool pr) {
 static bool t0=false,t1=false,t2=false,t3=false,t4=false;
 static bool dot_dn=false, y_dn=false;
 static uint32_t cat_t=0, game_t=0;
-static bool cat_arm=false, game_arm=false, numpad_arm=false;
-static uint32_t numpad_t=0;
+static bool cat_arm=false, game_arm=false;
+
 
 static void thumb_track(uint16_t kc, bool pr) {
     // Track thumb keys for cat chord
@@ -416,10 +400,6 @@ static void thumb_track(uint16_t kc, bool pr) {
     if (gpair  && !game_arm) { game_arm=true; game_t=timer_read32(); }
     else if (!gpair)          game_arm=false;
 
-    // NUMPAD: T4+T5 both held simultaneously
-    bool nppair = t3 && t4;
-    if (nppair && !numpad_arm) { numpad_arm = true; numpad_t = timer_read32(); }
-    else if (!nppair)           numpad_arm = false;
 }
 
 static void chord_tick(void) {
@@ -429,108 +409,16 @@ static void chord_tick(void) {
     if (game_arm && timer_elapsed32(game_t) >= 500) {
         game_arm=false; layer_on(_GAME);
     }
-    // NUMPAD chord: T4+T5 simultaneously held 500ms
-    if (numpad_arm && timer_elapsed32(numpad_t) >= 500) {
-        numpad_arm = false;
+    // Layer-toggle chords: Ctrl thumb + Space thumb (OPRS) or + Bksp thumb
+    // (NUMPAD), pressed together and held 0.5 s with no other key.
+    if (mode_chord != MC_NONE && timer_elapsed32(mode_chord_t) >= MODE_CHORD_MS) {
+        uint8_t target = (mode_chord == MC_OPRS) ? _OPRS : _NUMPAD;
+        mode_chord = MC_NONE;
         clear_keyboard();
-        unregister_mods(MOD_MASK_CSAG);
-        wait_ms(20);
-        layer_invert(_NUMPAD);
+        clear_oneshot_mods();
+        layer_invert(target);
     }
 }
-
-// ─── Quad-tap LALT → toggle _WIN ──────────────────────────────
-// Count 4 distinct LALT presses within a 900ms window → toggle layer.
-// Same approach used by LSFT triple-tap for _NUMPAD.
-static uint8_t  alt_taps   = 0;
-static uint32_t alt_window = 0;
-#define ALT_QUAD_WINDOW 900
-
-static void alt_quad_track(bool pressed) {
-    if (!pressed) return;
-    uint32_t now = timer_read32();
-    if (alt_taps == 0 || (now - alt_window) > ALT_QUAD_WINDOW) {
-        alt_taps = 1;
-        alt_window = now;
-    } else {
-        alt_taps++;
-        if (alt_taps >= 4) {
-            alt_taps = 0;
-            // Safety: clear keyboard state before layer flip
-            clear_keyboard();
-            unregister_mods(MOD_MASK_CSAG);
-            wait_ms(20);
-            layer_invert(_WIN);
-        }
-    }
-}
-
-// Quad-tap T5 (LT(_SYM, KC_BSPC)) → toggle _NUMPAD — 900ms window
-// Only counts press events; holding T5 still activates _SYM normally.
-static uint8_t  t5_taps   = 0;
-static uint32_t t5_window = 0;
-#define T5_QUAD_WINDOW 900
-
-static void t5_quad_track(bool pressed) {
-    if (!pressed) return;
-    uint32_t now = timer_read32();
-    if (t5_taps == 0 || (now - t5_window) > T5_QUAD_WINDOW) {
-        t5_taps = 1;
-        t5_window = now;
-    } else {
-        t5_taps++;
-        if (t5_taps >= 4) {
-            t5_taps = 0;
-            clear_keyboard();
-            unregister_code(KC_BSPC);
-            unregister_mods(MOD_MASK_CSAG);
-            wait_ms(20);
-            layer_invert(_NUMPAD);
-        }
-    }
-}
-
-// Quad-tap T4 (LT(_NUM, KC_SPC)) → toggle _OPRS — 900ms window
-// Only counts press events; holding T4 still activates _NUM normally.
-static uint8_t  t4_taps   = 0;
-static uint32_t t4_window = 0;
-#define T4_QUAD_WINDOW 900
-
-static void t4_quad_track(bool pressed) {
-    if (!pressed) return;
-    uint32_t now = timer_read32();
-    if (t4_taps == 0 || (now - t4_window) > T4_QUAD_WINDOW) {
-        t4_taps = 1;
-        t4_window = now;
-    } else {
-        t4_taps++;
-        if (t4_taps >= 4) {
-            t4_taps = 0;
-            clear_keyboard();
-            unregister_code(KC_SPC);
-            unregister_mods(MOD_MASK_CSAG);
-            wait_ms(20);
-            layer_invert(_OPRS);
-        }
-    }
-}
-
-
-static void win_run_command(const char *cmd) {
-    // Open Run dialog
-    register_code(KC_LGUI);
-    tap_code(KC_R);
-    unregister_code(KC_LGUI);
-    wait_ms(150);  // allow Run dialog to open
-    // Type the command
-    send_string(cmd);
-    wait_ms(50);
-    // Execute
-    tap_code(KC_ENTER);
-}
-
-// Count distinct LSFT key-down events within a 500ms window
-// 3 taps within window → toggle _NUMPAD layer
 
 // ─── Encoder long-press ───────────────────────────────────────
 static uint32_t enc_t = 0;
@@ -545,18 +433,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         }
     }
     thumb_track(keycode, record->event.pressed);
-    // Quad-tap detectors for special-layer toggles (900ms windows):
-    //   LALT → _WIN    (T2)
-    //   T5   → _NUMPAD (LT(_SYM, KC_BSPC) — counted only on press events)
-    if (keycode == KC_LALT) {
-        alt_quad_track(record->event.pressed);
-    }
-    if (keycode == LT(_SYM, KC_BSPC)) {
-        t5_quad_track(record->event.pressed);
-    }
-    if (keycode == LT(_NUM, KC_SPC)) {
-        t4_quad_track(record->event.pressed);
-    }
+    // Any key pressed while a layer-toggle chord is being held cancels it.
+    if (record->event.pressed) mode_chord = MC_NONE;
     // T1: hold = Ctrl; tap = one-shot Win (applies to the next key);
     // tap twice = Win alone (Start menu).
     if (keycode == LCTL_T(KC_F23) && record->tap.count) {
@@ -576,12 +454,15 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 enc_t = timer_read32();
             } else {
                 if (timer_elapsed32(enc_t) >= 500) {
-                    if (layer_state_is(_CAT))    layer_off(_CAT);
-                    if (layer_state_is(_GAME))   layer_off(_GAME);
-                    if (layer_state_is(_NUMPAD)) layer_off(_NUMPAD);
-                    if (layer_state_is(_WIN))    layer_off(_WIN);
-                    if (!layer_state_is(_CAT) && !layer_state_is(_GAME) && !layer_state_is(_NUMPAD) && !layer_state_is(_WIN))
+                    // Long press: leave any toggled layer; mute only if none was on.
+                    const layer_state_t toggled = ((layer_state_t)1 << _CAT) | ((layer_state_t)1 << _GAME) |
+                                                  ((layer_state_t)1 << _NUMPAD) | ((layer_state_t)1 << _OPRS);
+                    if (layer_state & toggled) {
+                        layer_and(~toggled);
+                        clear_keyboard();
+                    } else {
                         tap_code(KC_MUTE);
+                    }
                 } else {
                     tap_code(KC_MUTE);
                 }
@@ -596,14 +477,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         case CK_NUMPADTOG:
             if (record->event.pressed) {
                 layer_off(_NUMPAD);
-                clear_mods();
-            }
-            return false;
-
-        // ═══ Windows layer toggle ═══
-        case CK_WINTOG:
-            if (record->event.pressed) {
-                layer_off(_WIN);
                 clear_mods();
             }
             return false;
@@ -631,173 +504,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         case CK_OP_DIVEQ:  if (record->event.pressed) SEND_STRING("/=");  return false;
         case CK_OP_MODEQ:  if (record->event.pressed) SEND_STRING("%=");  return false;
 
-        // ═══ MSC snap-ins (stock Windows 11) ═══
-        case CK_W_COMPMGMT:  if (record->event.pressed) win_run_command("compmgmt.msc");  return false;
-        case CK_W_SERVICES:  if (record->event.pressed) win_run_command("services.msc");  return false;
-        case CK_W_DEVMGMT:   if (record->event.pressed) win_run_command("devmgmt.msc");   return false;
-        case CK_W_DISKMGMT:  if (record->event.pressed) win_run_command("diskmgmt.msc");  return false;
-        case CK_W_EVENTVWR:  if (record->event.pressed) win_run_command("eventvwr.msc");  return false;
-        case CK_W_PERFMON:   if (record->event.pressed) win_run_command("perfmon.msc");   return false;
-        case CK_W_TASKSCHD:  if (record->event.pressed) win_run_command("taskschd.msc");  return false;
-        case CK_W_LUSRMGR:   if (record->event.pressed) win_run_command("lusrmgr.msc");   return false;
-        case CK_W_GPEDIT:    if (record->event.pressed) win_run_command("gpedit.msc");    return false;
-        case CK_W_SECPOL:    if (record->event.pressed) win_run_command("secpol.msc");    return false;
-        case CK_W_WF:        if (record->event.pressed) win_run_command("wf.msc");        return false;
-        case CK_W_WMIMGMT:   if (record->event.pressed) win_run_command("wmimgmt.msc");   return false;
-        case CK_W_FSMGMT:    if (record->event.pressed) win_run_command("fsmgmt.msc");    return false;
-        case CK_W_CERTMGR:   if (record->event.pressed) win_run_command("certmgr.msc");   return false;
-        case CK_W_CERTLM:    if (record->event.pressed) win_run_command("certlm.msc");    return false;
-        case CK_W_TPM:       if (record->event.pressed) win_run_command("tpm.msc");       return false;
-        case CK_W_PRINTMGR:  if (record->event.pressed) win_run_command("printmanagement.msc"); return false;
-        case CK_W_VIRTMGMT:  if (record->event.pressed) win_run_command("virtmgmt.msc");  return false;
-
-        // ═══ Control Panel applets ═══
-        case CK_W_APPWIZ:    if (record->event.pressed) win_run_command("appwiz.cpl");    return false;
-        case CK_W_NCPA:      if (record->event.pressed) win_run_command("ncpa.cpl");      return false;
-        case CK_W_MMSYS:     if (record->event.pressed) win_run_command("mmsys.cpl");     return false;
-        case CK_W_MMSYSREC:  if (record->event.pressed) win_run_command("mmsys.cpl ,1");  return false;
-        case CK_W_SYSDM:     if (record->event.pressed) win_run_command("sysdm.cpl");     return false;
-        case CK_W_INETCPL:   if (record->event.pressed) win_run_command("inetcpl.cpl");   return false;
-        case CK_W_POWERCFG:  if (record->event.pressed) win_run_command("powercfg.cpl");  return false;
-        case CK_W_TIMEDATE:  if (record->event.pressed) win_run_command("timedate.cpl");  return false;
-        case CK_W_NETPLWIZ:  if (record->event.pressed) win_run_command("netplwiz");      return false;
-
-        // ═══ System utilities ═══
-        case CK_W_OPTFEAT:   if (record->event.pressed) win_run_command("optionalfeatures"); return false;
-        case CK_W_TASKMGR:   if (record->event.pressed) win_run_command("taskmgr");      return false;
-        case CK_W_REGEDIT:   if (record->event.pressed) win_run_command("regedit");      return false;
-
-        // ═══ Modern Settings URIs ═══
-        case CK_W_SET_DISPLAY:  if (record->event.pressed) win_run_command("ms-settings:display");        return false;
-        case CK_W_SET_BT:       if (record->event.pressed) win_run_command("ms-settings:bluetooth");      return false;
-        case CK_W_SET_NET:      if (record->event.pressed) win_run_command("ms-settings:network-status"); return false;
-        case CK_W_SET_UPDATE:   if (record->event.pressed) win_run_command("ms-settings:windowsupdate");  return false;
-        case CK_W_SET_APPS:     if (record->event.pressed) win_run_command("ms-settings:appsfeatures");   return false;
-        case CK_W_SET_DEFENDER: if (record->event.pressed) win_run_command("windowsdefender:");           return false;
-        case CK_W_SET_SOUND:    if (record->event.pressed) win_run_command("ms-settings:sound");          return false;
-        case CK_W_SET_ABOUT:    if (record->event.pressed) win_run_command("ms-settings:about");          return false;
-        case CK_W_SET_DISKS:    if (record->event.pressed) win_run_command("ms-settings:disksandvolumes");return false;
-
-        // ═══ RSAT domain admin (requires RSAT installed) ═══
-        case CK_W_DSA:       if (record->event.pressed) win_run_command("dsa.msc");      return false;
-        case CK_W_DSSITE:    if (record->event.pressed) win_run_command("dssite.msc");   return false;
-        case CK_W_DOMAIN:    if (record->event.pressed) win_run_command("domain.msc");   return false;
-        case CK_W_ADSIEDIT:  if (record->event.pressed) win_run_command("adsiedit.msc"); return false;
-        case CK_W_GPMC:      if (record->event.pressed) win_run_command("gpmc.msc");     return false;
-        case CK_W_DNSMGMT:   if (record->event.pressed) win_run_command("dnsmgmt.msc");  return false;
-        case CK_W_DHCPMGMT:  if (record->event.pressed) win_run_command("dhcpmgmt.msc"); return false;
-        case CK_W_DFSMGMT:   if (record->event.pressed) win_run_command("dfsmgmt.msc");  return false;
-        case CK_W_RSOP:      if (record->event.pressed) win_run_command("rsop.msc");     return false;
-
-        // ═══ Dev shells & CLI tools (all target pwsh 7) ═══
-        case CK_W_PWSH:      if (record->event.pressed) win_run_command("pwsh");                                                return false;
-        case CK_W_PWSH_ADMIN:
-            if (record->event.pressed) {
-                register_code(KC_LGUI);
-                tap_code(KC_R);
-                unregister_code(KC_LGUI);
-                wait_ms(150);
-                send_string("pwsh");
-                wait_ms(50);
-                // Ctrl+Shift+Enter to elevate
-                register_code(KC_LCTL);
-                register_code(KC_LSFT);
-                tap_code(KC_ENTER);
-                unregister_code(KC_LSFT);
-                unregister_code(KC_LCTL);
-            }
-            return false;
-        case CK_W_VSCODE:    if (record->event.pressed) win_run_command("code");                                                return false;
-        case CK_W_CLAUDE:
-            if (record->event.pressed) {
-                register_code(KC_LGUI);
-                tap_code(KC_R);
-                unregister_code(KC_LGUI);
-                wait_ms(150);
-                send_string("pwsh -NoExit -Command \"claude\"");
-                wait_ms(50);
-                tap_code(KC_ENTER);
-            }
-            return false;
-        case CK_W_CODEX:
-            if (record->event.pressed) {
-                register_code(KC_LGUI);
-                tap_code(KC_R);
-                unregister_code(KC_LGUI);
-                wait_ms(150);
-                send_string("pwsh -NoExit -Command \"codex\"");
-                wait_ms(50);
-                tap_code(KC_ENTER);
-            }
-            return false;
-        case CK_W_AWS:
-            if (record->event.pressed) {
-                register_code(KC_LGUI);
-                tap_code(KC_R);
-                unregister_code(KC_LGUI);
-                wait_ms(150);
-                send_string("pwsh -NoExit -Command \"aws sts get-caller-identity\"");
-                wait_ms(50);
-                tap_code(KC_ENTER);
-            }
-            return false;
-        case CK_W_AZ:
-            if (record->event.pressed) {
-                register_code(KC_LGUI);
-                tap_code(KC_R);
-                unregister_code(KC_LGUI);
-                wait_ms(150);
-                send_string("pwsh -NoExit -Command \"az account show\"");
-                wait_ms(50);
-                tap_code(KC_ENTER);
-            }
-            return false;
-        case CK_W_DOCTL:
-            if (record->event.pressed) {
-                register_code(KC_LGUI);
-                tap_code(KC_R);
-                unregister_code(KC_LGUI);
-                wait_ms(150);
-                send_string("pwsh -NoExit -Command \"doctl account get\"");
-                wait_ms(50);
-                tap_code(KC_ENTER);
-            }
-            return false;
-        case CK_W_GH:
-            if (record->event.pressed) {
-                register_code(KC_LGUI);
-                tap_code(KC_R);
-                unregister_code(KC_LGUI);
-                wait_ms(150);
-                send_string("pwsh -NoExit -Command \"gh auth status\"");
-                wait_ms(50);
-                tap_code(KC_ENTER);
-            }
-            return false;
-        case CK_W_SCOOP:
-            if (record->event.pressed) {
-                register_code(KC_LGUI);
-                tap_code(KC_R);
-                unregister_code(KC_LGUI);
-                wait_ms(150);
-                send_string("pwsh -NoExit -Command \"scoop status\"");
-                wait_ms(50);
-                tap_code(KC_ENTER);
-            }
-            return false;
-        case CK_W_SYNAPSE:
-            // Synapse 4 has no Win+R short name — type full path
-            if (record->event.pressed) {
-                register_code(KC_LGUI);
-                tap_code(KC_R);
-                unregister_code(KC_LGUI);
-                wait_ms(150);
-                // Use SS_TAP for the quotes since shifted ' is "
-                send_string("\"C:\\Program Files\\Razer\\RazerAppEngine\\RazerAppEngine.exe\" --url-params=apps=synapse");
-                wait_ms(50);
-                tap_code(KC_ENTER);
-            }
-            return false;
     }
     return true;
 }
@@ -852,12 +558,6 @@ layer_state_t layer_state_set_user(layer_state_t state) {
             rgb_matrix_mode_noeeprom(RGB_MATRIX_GRADIENT_UP_DOWN);
             rgb_matrix_sethsv_noeeprom(110, 255, 240);
             rgb_matrix_set_speed_noeeprom(35);
-            break;
-        case _WIN:
-            // Windows-blue gradient — admin power-user mode
-            rgb_matrix_mode_noeeprom(RGB_MATRIX_GRADIENT_UP_DOWN);
-            rgb_matrix_sethsv_noeeprom(153, 255, 220);
-            rgb_matrix_set_speed_noeeprom(25);
             break;
         case _OPRS:
             // Yellow → green gradient (north-to-south) for operator layer
@@ -1625,128 +1325,6 @@ static void mobius_tick(void) {
 
 
 
-// ─── Klein Bottle (WIN layer) ─────────────────────────────────
-// Non-orientable surface (no inside/outside distinction).
-// Uses the "figure-8 immersion" — the standard 3D representation
-// since the true Klein bottle requires 4D to exist without
-// self-intersection.
-//
-// Parametric:
-//   tube_r = R + cos(u/2)*sin(v) - sin(u/2)*sin(2v)
-//   x = tube_r * cos(u)
-//   y = tube_r * sin(u)
-//   z = sin(u/2)*sin(v) + cos(u/2)*sin(2v)
-//
-// 128 vertices (16 around u × 8 around v). Same projection.
-// Replaces the Windows flag bitmap animation on WIN layer.
-
-#define KLEIN_VERT_COUNT 128
-static const uint8_t PROGMEM klein_verts[KLEIN_VERT_COUNT][2] = {
-    {  0,  0}, {  0, 16}, {  0, 32}, {  0, 48},
-    {  0, 64}, {  0, 80}, {  0, 96}, {  0,112},
-    {  8,  0}, {  8, 16}, {  8, 32}, {  8, 48},
-    {  8, 64}, {  8, 80}, {  8, 96}, {  8,112},
-    { 16,  0}, { 16, 16}, { 16, 32}, { 16, 48},
-    { 16, 64}, { 16, 80}, { 16, 96}, { 16,112},
-    { 24,  0}, { 24, 16}, { 24, 32}, { 24, 48},
-    { 24, 64}, { 24, 80}, { 24, 96}, { 24,112},
-    { 32,  0}, { 32, 16}, { 32, 32}, { 32, 48},
-    { 32, 64}, { 32, 80}, { 32, 96}, { 32,112},
-    { 40,  0}, { 40, 16}, { 40, 32}, { 40, 48},
-    { 40, 64}, { 40, 80}, { 40, 96}, { 40,112},
-    { 48,  0}, { 48, 16}, { 48, 32}, { 48, 48},
-    { 48, 64}, { 48, 80}, { 48, 96}, { 48,112},
-    { 56,  0}, { 56, 16}, { 56, 32}, { 56, 48},
-    { 56, 64}, { 56, 80}, { 56, 96}, { 56,112},
-    { 64,  0}, { 64, 16}, { 64, 32}, { 64, 48},
-    { 64, 64}, { 64, 80}, { 64, 96}, { 64,112},
-    { 72,  0}, { 72, 16}, { 72, 32}, { 72, 48},
-    { 72, 64}, { 72, 80}, { 72, 96}, { 72,112},
-    { 80,  0}, { 80, 16}, { 80, 32}, { 80, 48},
-    { 80, 64}, { 80, 80}, { 80, 96}, { 80,112},
-    { 88,  0}, { 88, 16}, { 88, 32}, { 88, 48},
-    { 88, 64}, { 88, 80}, { 88, 96}, { 88,112},
-    { 96,  0}, { 96, 16}, { 96, 32}, { 96, 48},
-    { 96, 64}, { 96, 80}, { 96, 96}, { 96,112},
-    {104,  0}, {104, 16}, {104, 32}, {104, 48},
-    {104, 64}, {104, 80}, {104, 96}, {104,112},
-    {112,  0}, {112, 16}, {112, 32}, {112, 48},
-    {112, 64}, {112, 80}, {112, 96}, {112,112},
-    {120,  0}, {120, 16}, {120, 32}, {120, 48},
-    {120, 64}, {120, 80}, {120, 96}, {120,112},
-};
-
-#define KLEIN_R 22
-
-static uint8_t klein_rot_x = 4;
-static uint8_t klein_rot_y = 24;
-static uint8_t klein_rot_z = 0;
-
-static void draw_klein(uint8_t origin_row) {
-    uint8_t rx = klein_rot_x, ry = klein_rot_y, rz = klein_rot_z;
-    int16_t cos_rx = lut_cos(rx), sin_rx = lut_sin(rx);
-    int16_t cos_ry = lut_cos(ry), sin_ry = lut_sin(ry);
-    int16_t cos_rz = lut_cos(rz), sin_rz = lut_sin(rz);
-    
-    for (uint8_t i = 0; i < KLEIN_VERT_COUNT; i++) {
-        uint8_t u = pgm_read_byte(&klein_verts[i][0]);
-        uint8_t v = pgm_read_byte(&klein_verts[i][1]);
-        
-        uint8_t u_half = u >> 1;
-        uint8_t v2 = v << 1;  // 2v
-        
-        int16_t cos_u  = lut_cos(u);
-        int16_t sin_u  = lut_sin(u);
-        int16_t cos_uh = lut_cos(u_half);
-        int16_t sin_uh = lut_sin(u_half);
-        int16_t sin_v  = lut_sin(v);
-        int16_t sin_v2 = lut_sin(v2);
-        
-        // tube_r = R + cos(u/2)*sin(v) - sin(u/2)*sin(2v)
-        int16_t term1 = (cos_uh * sin_v)  >> 7;
-        int16_t term2 = (sin_uh * sin_v2) >> 7;
-        int16_t tube_r = KLEIN_R + ((term1 - term2) >> 2);  // scale down a bit
-        
-        // z = sin(u/2)*sin(v) + cos(u/2)*sin(2v)
-        int16_t z_t1 = (sin_uh * sin_v)  >> 7;
-        int16_t z_t2 = (cos_uh * sin_v2) >> 7;
-        int16_t z = (z_t1 + z_t2) >> 1;
-        
-        int16_t x = (tube_r * cos_u) >> 7;
-        int16_t y = (tube_r * sin_u) >> 7;
-        
-        // 3D rotation + perspective
-        int16_t y1 = ((y * cos_rx) - (z * sin_rx)) >> 7;
-        int16_t z1 = ((y * sin_rx) + (z * cos_rx)) >> 7;
-        int16_t x1 = x;
-        int16_t x2 = ((x1 * cos_ry) + (z1 * sin_ry)) >> 7;
-        int16_t z2 = ((-x1 * sin_ry) + (z1 * cos_ry)) >> 7;
-        int16_t y2 = y1;
-        int16_t x3 = ((x2 * cos_rz) - (y2 * sin_rz)) >> 7;
-        int16_t y3 = ((x2 * sin_rz) + (y2 * cos_rz)) >> 7;
-        int16_t z3 = z2;
-        
-        int16_t viewer_dist = 75;
-        int16_t denom = viewer_dist - z3;
-        if (denom <= 8) denom = 8;
-        
-        int16_t px = ((int32_t)x3 * 30) / denom + 16;
-        int16_t py = ((int32_t)y3 * 30) / denom + 16;
-        
-        if (px >= 0 && px < 32 && py >= 0 && py < 32) {
-            oled_write_pixel((uint8_t)px, origin_row + (uint8_t)py, true);
-        }
-    }
-}
-
-static void klein_tick(void) {
-    klein_rot_x += 2;
-    klein_rot_y += 1;
-    klein_rot_z += 3;
-}
-
-
-
 // ─── Hopf Fibration (NUMPAD layer) ────────────────────────────
 // A Hopf fibration maps points on S^2 (the 2-sphere) to circles
 // in 3D space (each circle is a "fiber"). The resulting circles
@@ -2076,14 +1654,6 @@ static void draw_wpm_tier(void) {
 
 // At 32 wide, ~5 chars, we have rows 0-15 to fill
 // Draw via text: 0 character is built-in; overlay / via separate row offset
-// ─── Windows flag waving animation + status display ──────────
-// Used when _WIN layer is active. Layout:
-//   Rows 0-2:  Waving Windows flag (24x24 bitmap, 3-frame loop)
-//   Row 4:     "WIN" label
-//   Row 6:     CAPS / NUM indicators
-//   Row 8-9:   CTL / SFT / ALT / GUI mod indicators
-//   Row 11-12: WPM display
-
 // Doom shotgun frame counter
 
 // Status line: layer name + mods, drawn at row 8 (middle 20%)
@@ -2098,6 +1668,7 @@ static void draw_status_line(uint8_t layer) {
         case _CAT:    oled_write_P(PSTR("CAT  "), true);  break;
         case _GAME:   oled_write_P(PSTR("GAME "), false); break;
         case _NUMPAD: oled_write_P(PSTR("NPAD "), true);  break;
+        case _OPRS:   oled_write_P(PSTR("OPRS "), true);  break;
         default:      oled_write_P(PSTR("---- "), false); break;
     }
     // Mods at row 10
@@ -2111,26 +1682,6 @@ static void draw_status_line(uint8_t layer) {
 
 bool oled_task_user(void) {
     uint8_t layer = get_highest_layer(layer_state);
-
-    // ─── _WIN: Klein bottle + status ────────────────────────
-    if (layer == _WIN) {
-        // Clear top region (rows 0-31)
-        for (uint8_t row = 0; row < 32; row++) {
-            for (uint8_t col = 0; col < 32; col++) {
-                oled_write_pixel(col, row, false);
-            }
-        }
-        draw_klein(0);
-        klein_tick();
-        draw_status_line(layer);
-#ifdef WPM_ENABLE
-        char wpm_buf[6];
-        snprintf(wpm_buf, sizeof(wpm_buf), "%3uw", get_current_wpm());
-        oled_set_cursor(0, 12);
-        oled_write(wpm_buf, false);
-#endif
-        return false;
-    }
 
     // ─── _GAME: Helix ring + status ─────────────────────────
     if (layer == _GAME) {

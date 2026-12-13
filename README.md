@@ -64,6 +64,8 @@ Press both keys within 35 ms. Every combo sits on a key pair that English almost
 
 **Thumb chords:** T4+T5 → Enter, T3+T4 → `.`
 
+**Layer toggles (hold both thumbs 0.5 s):** T1+T4 → operator layer on/off, T1+T5 → numpad on/off. They need both thumbs held together for half a second with no other key, so fast typing can't trip them; a quicker press types the two keys as usual.
+
 `:` is Shift plus the `;` combo, or hold T5 and press R2 C3.
 
 ## Modifiers
@@ -100,13 +102,12 @@ The symbol layer was placed by measured frequency in code. It also keeps symbols
 | SYM (symbols) | Hold T5 |
 | NAV (arrows, Home/End, Del, Caps, mouse) | Hold T5, then also hold T4 |
 | CFG (boot, RGB) | From NAV, also hold R4 C5 |
-| OPRS (code operators) | Tap T4 four times (toggle) |
-| NUMPAD | Tap T5 four times, or hold T4+T5 for 0.5 s (toggle) |
+| OPRS (code operators) | Hold T1 + T4 together for 0.5 s (toggle) |
+| NUMPAD | Hold T1 + T5 together for 0.5 s (toggle) |
 | GAME | Hold `.` + `Y` for 0.5 s, or from CFG (toggle) |
-| WIN (Windows admin tools) | Tap Alt four times (toggle) |
 | CAT (status only) | Hold Ctrl+Alt+Shift for 0.5 s |
 
-To leave any toggled layer, long-press the encoder. Heatmaps of all layers are in [`layouts/heatmaps/`](layouts/heatmaps/).
+To leave any toggled layer, long-press the encoder button (a short press is Mute). Heatmaps of all layers are in [`layouts/heatmaps/`](layouts/heatmaps/).
 
 ## Flash
 

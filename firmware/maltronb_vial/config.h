@@ -8,6 +8,8 @@
 #define TAPPING_TERM             200
 #define COMBO_TERM               35
 #define COMBO_ONLY_FROM_LAYER    0
+#define COMBO_MUST_HOLD_PER_COMBO
+#define COMBO_HOLD_TERM          200
 #define PERMISSIVE_HOLD
 
 // ─── Split keyboard ───────────────────────────────────────────
@@ -25,10 +27,9 @@
 #define RGB_MATRIX_TIMEOUT       7200000
 
 // ─── Layer state ──────────────────────────────────────────────
-// 16-bit needed because we have 9 layers (0..8) — 8-bit caps at MAX_LAYER=8
-// and the assertion fires when _WIN (layer 8) is added.
+// 16-bit needed because we have 9 layers (0..8) — 8-bit caps at 8 layers.
 #define LAYER_STATE_16BIT
-// We have 9 layers (BASE, NUM, SYM, NAV, CFG, CAT, GAME, NUMPAD, WIN).
+// We have 9 layers (BASE, NUM, SYM, NAV, CFG, CAT, GAME, NUMPAD, OPRS).
 // QMK's default DYNAMIC_KEYMAP_LAYER_COUNT is 4-8; raise it for headroom.
 #define DYNAMIC_KEYMAP_LAYER_COUNT 12
 

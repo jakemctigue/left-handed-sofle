@@ -92,17 +92,6 @@ Thumbs: T1 GAMETOG · T2 Alt · T3 Space · T4 Enter · T5 Bksp
 
 Thumbs: T1 P0 · T2 Shift · T3 Ctrl · T4 Space / hold NUM · T5 Bksp / hold SYM
 
-## WIN
-
-| | C1 | C2 | C3 | C4 | C5 | C6 |
-|---|---|---|---|---|---|---|
-| R1 | W_SET_APPS | W_SET_UPDATE | W_SET_NET | W_SET_BT | W_SET_DISPLAY | W_SET_ABOUT |
-| R2 | W_NCPA | W_MMSYS | W_POWERCFG | W_TIMEDATE | W_INETCPL | W_APPWIZ |
-| R3 (home) | W_COMPMGMT | W_SERVICES | W_TASKMGR | W_DEVMGMT | W_EVENTVWR | W_TASKSCHD |
-| R4 | W_GPEDIT | W_SECPOL | W_WF | W_DSA | W_GPMC | W_DNSMGMT |
-
-Thumbs: T1 Ctrl · T2 Alt · T3 Shift · T4 WINTOG · T5 WINTOG
-
 ## OPRS
 
 | | C1 | C2 | C3 | C4 | C5 | C6 |
@@ -116,7 +105,7 @@ Thumbs: T1 OP_ARROW · T2 OP_DCOL · T3 OP_INC · T4 OP_DEC · T5 ▽
 
 ## BASE combos
 
-Press both keys within 35 ms.
+Press both keys within 35 ms. The two layer toggles fire only after both thumbs are held for 0.5 s with no other key; a quicker press types the two keys as usual.
 
 | Output | Keys |
 |---|---|
@@ -139,3 +128,5 @@ Press both keys within 35 ms.
 | `<>` (cursor placed inside) | K + G |
 | Enter | Space / hold NUM + Bksp / hold SYM |
 | . | Shift + Space / hold NUM |
+| Toggle OPRS layer (hold both 0.5 s) | Ctrl (hold) / Win one-shot (tap) + Space / hold NUM |
+| Toggle NUMPAD layer (hold both 0.5 s) | Ctrl (hold) / Win one-shot (tap) + Bksp / hold SYM |
